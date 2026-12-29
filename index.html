@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script>if(["estudio","ordenador","projects","personal","about","contact"].includes(location.hash.slice(1).replace(/-jardin$/,"")))document.documentElement.dataset.bootView="room";window.addEventListener("pagereveal",event=>{if(event.viewTransition)document.documentElement.dataset.roomTransition="dissolve"});</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonia Martínez · Desarrolladora frontend | El estudio de Sonia</title>
+<meta name="description" content="Portfolio de Sonia Martínez, desarrolladora frontend en Tenerife. Descubre proyectos, casos prácticos y aplicaciones interactivas.">
+<link rel="stylesheet" href="./style.css?v=public34">
+<script defer src="./laboratorio/vendor/motion.js"></script>
+<script type="module" src="./app.js?v=public34"></script>
+<link rel="stylesheet" href="./portfolio-typography.css?v=22"><link rel="stylesheet" href="./scene-dissolve.css?v=23"><link rel="stylesheet" href="./monitor-motion.css?v=6"><link rel="stylesheet" href="./monitor-palette.css?v=D"></head>
+<body>
+<a class="skip" href="#main">Saltar a la escena</a>
+<header class="site-header">
+  <button class="wordmark" data-go="jardin"><span class="brand-mark" aria-hidden="true">❋</span><span>El estudio de Sonia</span></button>
+  <nav aria-label="Navegación principal"><a href="./proyectos/">Proyectos</a><button data-open="about">Sobre mí</button><a href="./contacto/">Contacto</a></nav>
+  <span class="demo-label">Portfolio</span>
+</header>
+<main id="main" tabindex="-1">
+<section class="view garden-view" id="garden" aria-labelledby="garden-title">
+  <div class="garden-art scene-frame" id="garden-art">
+    <img class="scene-image" src="./garden-ventana-chimenea.webp" alt="Una casita de papel y madera al lado de un estanque de carpas y un cerezo en flor">
+    <div class="intro">
+      <p class="eyebrow">Portfolio · Desarrollo web</p>
+      <h1 id="garden-title">Sonia<br>Martínez<span>.</span></h1>
+      <p class="role">Frontend Developer</p>
+      <p class="intro-copy">Ideas pequeñas, detalles cuidados y proyectos que cobran vida.</p>
+      <button class="primary" data-go="estudio">Entrar al estudio</button>
+      <a class="intro-direct" href="./proyectos/">Ver proyectos directamente <span aria-hidden="true">›</span></a>
+    </div>
+    <button class="scene-spot door-spot" data-x="77.6" data-y="39.9" data-w="8.1" data-h="31.2" data-go="estudio" aria-label="Abrir la puerta del estudio"><span>Entrar</span></button>
+    <button class="scene-spot pond-spot" data-x="33.1" data-y="72.26" data-w="33.67" data-h="17.43" id="pond" aria-label="Tocar el agua del estanque"><span>Estanque</span></button>
+    <canvas id="pond-life" data-x="33.1" data-y="72.26" data-w="33.67" data-h="17.43" aria-hidden="true"></canvas>
+    <button class="petal petal-one" data-x="31.5" data-y="79.5" data-petal="0" aria-label="Recoger pétalo 1 de 3"><span aria-hidden="true"></span></button>
+    <button class="petal petal-two" data-x="55.3" data-y="75.5" data-petal="1" aria-label="Recoger pétalo 2 de 3"><span aria-hidden="true"></span></button>
+    <button class="petal petal-three" data-x="89.1" data-y="76.5" data-petal="2" aria-label="Recoger pétalo 3 de 3"><span aria-hidden="true"></span></button>
+    <aside class="game-note" aria-labelledby="game-title">
+      <div class="game-title"><span class="petal-symbol" aria-hidden="true"></span><h2 id="game-title">Pétalos del jardín</h2><strong id="petal-count">0/3</strong></div>
+      <p id="game-message" aria-live="polite">Encuentra tres pétalos de cerezo escondidos por el jardín.</p>
+      <button id="restart" class="under-button" hidden>Volver a jugar</button>
+    </aside>
+  </div>
+  <footer class="scene-footer"><span>Hay rincones por descubrir dentro y fuera de la casa.</span><a class="direct-projects" href="./proyectos/">Ver proyectos sin explorar</a></footer>
+</section>
+<section class="view room-view" id="room" aria-labelledby="room-title" hidden>
+ <div class="room-controls"><button class="back" data-go="jardin">‹ Jardín</button><h1 id="room-title" tabindex="-1">Mi estudio</h1><span class="pan-hint" aria-hidden="true">← Desliza →</span><div class="room-actions"><button id="expand" class="outline" aria-pressed="false">Ampliar ordenador</button><a class="outline room-next" href="./sala/">Sala de proyectos</a></div></div>
+ <div class="room-viewport" id="room-viewport" role="region" aria-label="Estudio interactivo, desliza horizontalmente para explorarlo">
+ <div class="room-art scene-frame" id="room-art">
+   <picture class="study-picture"><img class="scene-image" src="./room-modelo1-refinado.png" alt="Estudio acogedor en rosa y marfil, con un cerezo en la ventana, teclado blanco y rosa, Eevee en la estantería y Diana en el salón"></picture>
+   <a class="scene-spot study-salon-door" href="./sala/" data-x="77.3" data-y="7.5" data-w="20.0" data-h="72.7" aria-label="Entrar al salón por la puerta"><span>Entrar al salón</span></a>
+   <a class="scene-spot eevee-spot" href="https://github.com/soniam08/pokedex-react" target="_blank" rel="noopener noreferrer" data-x="55.0" data-y="23.0" data-w="6.6" data-h="11.5" aria-label="Ver el código de la Pokédex en GitHub"><span>Pokédex</span></a>
+   <button id="lamp" class="scene-spot lamp-spot" data-x="62.7" data-y="24.3" data-w="4.8" data-h="8.6" aria-label="Encender la lámpara" aria-pressed="false"><span>Encender lámpara</span></button>
+   <div id="lamp-glow" class="lamp-glow" data-x="62.7" data-y="24.3" data-w="4.8" data-h="8.6" aria-hidden="true"></div>
+   <button class="screen-preview" id="screen-preview" type="button" aria-label="Ampliar ordenador y elegir carpeta" aria-expanded="false" aria-controls="screen" data-x="28.29" data-y="27.74" data-w="23.39" data-h="23.27">
+      <span class="preview-toolbar" aria-hidden="true"><strong>▦ Estudio</strong><small>● En línea</small></span>
+      <span class="preview-desktop" aria-hidden="true">
+        <span class="preview-folders">
+          <span><svg viewBox="0 0 64 48" aria-hidden="true"><path class="folder-back" d="M4 13V6a3 3 0 0 1 3-3h21l7 7h21a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="folder-front" d="M4 16h56v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg>Mis proyectos<br>profesionales</span>
+          <span><svg viewBox="0 0 64 48" aria-hidden="true"><path class="folder-back" d="M4 13V6a3 3 0 0 1 3-3h21l7 7h21a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="folder-front" d="M4 16h56v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg>Mis proyectos<br>personales</span>
+          <span><svg viewBox="0 0 64 48" aria-hidden="true"><path class="folder-back" d="M4 13V6a3 3 0 0 1 3-3h21l7 7h21a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="folder-front" d="M4 16h56v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg>Sobre mí</span>
+          <span><svg viewBox="0 0 64 48" aria-hidden="true"><path class="folder-back" d="M4 13V6a3 3 0 0 1 3-3h21l7 7h21a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="folder-front" d="M4 16h56v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg>Contacto</span>
+        </span>
+        <span class="preview-title">El estudio de Sonia</span>
+      </span>
+      <span class="preview-footer" aria-hidden="true"><span>Sonia Martínez</span><span>Frontend</span></span>
+   </button>
+   <div id="computer-backdrop" class="computer-backdrop" hidden aria-hidden="true"></div>
+   <div id="screen" class="computer-screen" aria-label="Ordenador interactivo">
+      <div class="screen-menu"><strong><span aria-hidden="true">▦</span> Estudio</strong><span class="screen-date">● En línea</span><button id="close-computer" class="close-computer" type="button" aria-label="Cerrar ordenador">×</button></div>
+      <div class="desktop">
+          <div class="desktop-folders" aria-label="Carpetas">
+             <button class="folder" aria-controls="app-window" aria-expanded="false" data-open="projects"><svg viewBox="0 0 64 48" aria-hidden="true"><path class="folder-back" d="M4 13V6a3 3 0 0 1 3-3h21l7 7h21a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="folder-front" d="M4 16h56v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg>Mis proyectos profesionales</button>
+             <button class="folder" aria-controls="app-window" aria-expanded="false" data-open="personal"><svg viewBox="0 0 64 48" aria-hidden="true"><path class="folder-back" d="M4 13V6a3 3 0 0 1 3-3h21l7 7h21a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="folder-front" d="M4 16h56v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg>Mis proyectos personales</button>
+             <button class="folder" aria-controls="app-window" aria-expanded="false" data-open="about"><svg viewBox="0 0 64 48" aria-hidden="true"><path class="folder-back" d="M4 13V6a3 3 0 0 1 3-3h21l7 7h21a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="folder-front" d="M4 16h56v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg>Sobre mí</button>
+             <button class="folder" aria-controls="app-window" aria-expanded="false" data-open="contact"><svg viewBox="0 0 64 48" aria-hidden="true"><path class="folder-back" d="M4 13V6a3 3 0 0 1 3-3h21l7 7h21a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="folder-front" d="M4 16h56v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg>Contacto</button>
+          </div>
+          <button id="screen-zoom" class="desktop-wallpaper" type="button" aria-label="Ampliar la pantalla del ordenador"><span>El estudio de Sonia</span></button>
+          <section class="app-window" id="app-window" hidden aria-labelledby="window-title">
+            <div class="window-head"><button class="close-window" id="close-window" aria-label="Cerrar ventana">×</button><h2 id="window-title" tabindex="-1">Proyectos</h2><span aria-hidden="true">▱</span></div>
+            <div class="window-body" id="window-body"></div>
+          </section>
+      </div>
+      <div class="screen-footer"><span>Sonia Martínez</span><label class="wallpaper-options"><span>Fondo</span><select id="wallpaper-choice" aria-label="Elegir fondo del escritorio"><option value="japon">Japón · acuarela</option><option value="gaming">Gaming · noche pixel</option><option value="serio">Editorial · arquitectura</option><option value="siames">Siamesa · acuarela</option></select></label><span>Frontend</span></div>
+   </div>
+ </div>
+ </div>
+ <nav class="study-mobile-actions" aria-label="Explorar el estudio">
+   <button id="mobile-computer" class="outline" type="button">Abrir ordenador</button>
+   <a class="outline" href="https://github.com/soniam08/pokedex-react" target="_blank" rel="noopener noreferrer">Pokédex</a>
+   <button id="mobile-lamp" class="outline" type="button" aria-pressed="false">Encender lámpara</button>
+   <a class="outline" href="./sala/">Entrar al salón</a>
+ </nav>
+</section>
+</main>
+<script>if(document.documentElement.dataset.bootView==="room"){document.getElementById("garden").hidden=true;document.getElementById("room").hidden=false;}delete document.documentElement.dataset.bootView;</script>
+<template id="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M8 13l2 2-2 2m4 0h4"/></svg></template>
+</body>
+</html>

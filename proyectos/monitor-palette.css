@@ -1,0 +1,71 @@
+/* Private colour trial: only the monitor catalogue changes colour. */
+.project-preview-link{display:block;width:100%;line-height:0;cursor:pointer}
+.project-preview-link[hidden]{display:none}
+.project-preview-link:focus-visible{outline:3px solid #995a78;outline-offset:-4px;position:relative;z-index:1}
+.project-preview-link:hover .project-image{filter:brightness(.97)}
+/* Text and controls render immediately; only the loaded image fades in.
+   Dimensions remain reserved so the scroll never shifts. */
+html.embedded-monitor .project-preview-link{aspect-ratio:5/3;background:#f6eeed;overflow:hidden}
+html.embedded-monitor .project-image{width:100%;height:auto;aspect-ratio:5/3}
+@media(prefers-reduced-motion:no-preference){
+ html.embedded-monitor .project-image.preview-awaiting{opacity:0;transform:translateY(4px)}
+ html.embedded-monitor .project-image.preview-awaiting.preview-revealed{opacity:1;transform:none;transition:opacity 260ms ease,transform 260ms ease}
+}
+@media(prefers-reduced-motion:reduce){html.embedded-monitor .project-image{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Palette D, the four supplied swatches; dark neutral text for readability. */
+html.embedded-monitor{--line:#D8D2DF;--accent:#393047;color:#393047;background:#F9F9F9}
+html.embedded-monitor body{background:#F9F9F9}
+html.embedded-monitor :is(.eyebrow,.intro p:not(.eyebrow),.featured-heading p,.collection-intro>p,.summary p,.technologies){color:#62576A}
+html.embedded-monitor .technologies li:not(:last-child)::after{color:#62576A}
+html.embedded-monitor :is(.featured-project,.catalog-project){border-color:#D8D2DF;background:#F9F9F9;box-shadow:none}
+html.embedded-monitor .project-preview-link{background:#F7DBF0}
+html.embedded-monitor .project-image{border-color:#D8D2DF;background:#F7DBF0}
+html.embedded-monitor .summary h3{color:#393047}
+html.embedded-monitor :is(.featured-project,.catalog-project) .action:not(.secondary){background:#BEAEE2;color:#393047;border-color:#BEAEE2}
+html.embedded-monitor :is(.featured-project,.catalog-project) .action:not(.secondary):hover{background:#F7DBF0;color:#393047;border-color:#BEAEE2}
+html.embedded-monitor :is(.action.secondary,.monitor-links a,.quick-link){background:#CDF0EA;color:#393047;border-color:#CDF0EA}
+html.embedded-monitor :is(.action.secondary,.monitor-links a,.quick-link):hover{background:#BEAEE2;color:#393047;border-color:#BEAEE2}
+html.embedded-monitor :is(.profile-link,.extra-link){color:#393047}
+html.embedded-monitor a:focus-visible{outline-color:#393047}
+
+/* Each personal project has its own restrained identity. Paleta D stays as window chrome. */
+html .project[data-identity]{--project-accent:#594b76;--project-tint:#eee8f8;--project-border:#ded4ed;border-color:var(--project-border);background:#fff}
+html .project[data-identity="Pokédex"]{--project-accent:#a42e40;--project-tint:#fce6e8;--project-border:#e9bec5}
+html .project[data-identity="Book Showcase"]{--project-accent:#805034;--project-tint:#f8ead9;--project-border:#e7ceb3}
+html .project[data-identity="PocketShelf"]{--project-accent:#385b75;--project-tint:#e8f0f8;--project-border:#c9dce8}
+html .project[data-identity="Tiny Plans"]{--project-accent:#9b4e56;--project-tint:#f9e3e3;--project-border:#e9c9cc}
+html .project[data-identity="Tiny Focus"]{--project-accent:#78503c;--project-tint:#f4e8d9;--project-border:#e6d3be}
+html .project[data-identity="Huchita"]{--project-accent:#655095;--project-tint:#f0eafa;--project-border:#ddd1f2}
+html .project[data-identity="Park & Pin"]{--project-accent:#36586e;--project-tint:#e8eff4;--project-border:#cbdce5}
+html .project[data-identity="Soft Reps"]{--project-accent:#346961;--project-tint:#e1f3eb;--project-border:#c4e1d7}
+html .project[data-identity="Potential Gift"]{--project-accent:#94405f;--project-tint:#fae3ed;--project-border:#eec6d8}
+html .project[data-identity] .project-preview-link{background:var(--project-tint)}
+html .project[data-identity] .project-image{background:var(--project-tint);border-color:var(--project-border)}
+html .project[data-identity] .summary h3{color:var(--project-accent)}
+html .project[data-identity] .action:not(.secondary){background:var(--project-accent);color:white;border-color:var(--project-accent)}
+html .project[data-identity] .action:not(.secondary):hover{background:var(--project-tint);color:var(--project-accent);border-color:var(--project-accent)}
+html .project[data-identity] .action.secondary{background:var(--project-tint);color:var(--project-accent);border-color:var(--project-border)}
+html .project[data-identity] .action.secondary:hover{border-color:var(--project-accent)}
+
+/* Equivalent rows: both actions occupy identical columns and the extra link reserves
+   just one line in every desktop card. No phantom vertical whitespace. */
+html .project[data-identity] .project-content{display:flex;flex-direction:column;gap:.8rem}
+html .project[data-identity] .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:auto}
+html .project[data-identity] .action{width:100%;min-width:0;border-radius:5px}
+html .project[data-identity] .project-extra{min-height:24px;margin-top:0;line-height:24px}
+@media(max-width:680px){html .project[data-identity] .project-extra[aria-hidden="true"]{display:none}}
+@media(max-width:360px){html .project[data-identity] .actions{grid-template-columns:1fr}}
+html .live-preview-link{position:relative;display:block}
+html .live-preview-viewport{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0}
+html .live-preview-viewport.is-ready{opacity:1}
+html .live-preview-frame{display:block;width:1440px;height:864px;max-width:none;transform:scale(var(--preview-scale,.4));transform-origin:top left;pointer-events:none;border:0;background:white}
+@media(min-width:681px){html .project[data-identity] .project-extra{height:25px;min-height:25px;flex-shrink:0}}
+
+html .live-preview-link{aspect-ratio:5/3;min-height:0;overflow:hidden;background:var(--project-tint,#f6eeed)}
+html .live-preview-placeholder{position:absolute;inset:0;display:grid;place-items:center;font:500 .9rem Georgia,serif;color:var(--project-accent,#62576A);text-align:center;padding:1rem}
+html .live-preview-link:has(.live-preview-viewport.is-ready) .live-preview-placeholder{display:none}
+html .project[data-identity] .project-content{background:#fff}
+html .project[data-identity]{border-color:var(--project-border,#ded4ed);background:#fff}
+html .project[data-identity] .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:auto}
+@media(max-width:360px){html .project[data-identity] .actions{grid-template-columns:1fr}}

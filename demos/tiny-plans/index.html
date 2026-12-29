@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" class="personal-demo" data-project="tiny-plans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Tiny Plans</title><link rel="stylesheet" href="gacha.css?v=preview"><script defer src="gacha.js?v=preview2"></script><script type="module">if(new URLSearchParams(location.search).get("preview")!=="1")import("./machine-3d.js?v=sin-hover");else document.documentElement.classList.add("thumbnail-preview")</script><link rel="stylesheet" href="../../personal-demo-header.css?v=1"><script defer src="../../personal-demo-header.js?v=1"></script></head>
+<body><header class="personal-mast" aria-label="Cabecera de la aplicación"><div class="personal-mast-inner"><a class="personal-back" id="project-back" href="../../proyectos/" target="_top">‹ Proyectos</a><a class="personal-brand" href="#inicio">Tiny <em>Plans</em></a><div class="personal-actions"><a class="personal-action-link" href="#mis-ideas">Mis ideas</a></div><a class="personal-home" href="../../" target="_top">Inicio</a></div></header>
+<main id="inicio" class="wrap"><div class="hero">
+<section aria-labelledby="heading"><p class="label">Una máquina de planes</p><h1 id="heading">Un plan <em>al azar</em></h1><p class="lead">Comida, paseo o las dos cosas. Mete tus ideas en la máquina y deja que una cápsula decida el plan.</p>
+<fieldset id="categories"><legend>¿Qué te apetece?</legend>
+<label><input name="category" type="radio" value="food" checked><span>Comer</span></label>
+<label><input name="category" type="radio" value="activity"><span>Hacer algo</span></label>
+<label><input name="category" type="radio" value="both"><span>Plan completo</span></label>
+</fieldset>
+<button class="draw" type="button" id="draw">Sacar una cápsula</button><p class="turn-hint">También puedes pulsar el pomo de la máquina.</p>
+<section class="result" id="result-wrap" aria-label="Tu plan"><p class="label" id="result-label">Tu cápsula</p><div id="result" role="status" aria-live="polite" aria-atomic="true"><p>El plan aparecerá aquí.</p></div></section>
+</section>
+<div class="machine"><div class="machine-visual" aria-hidden="true">
+<div class="halo"></div>
+<img class="machine-poster" src="machine-first.webp" width="576" height="720" alt="" fetchpriority="high">
+<img class="machine-fallback" src="machine-fallback.webp" width="576" height="720" alt="" fetchpriority="low" decoding="async">
+<div class="poster-balls"></div>
+<div class="poster-capsule"></div>
+</div><button class="machine-turn" type="button" aria-label="Girar el pomo"><span aria-hidden="true"></span></button></div>
+</div>
+<section class="ideas" id="mis-ideas" aria-labelledby="my-heading">
+<div><p class="label">Tu colección</p><h2 id="my-heading">Mis ideas</h2><p>Empieza con las ideas de ejemplo o escribe las tuyas. Se guardan en este navegador; no se conectan cuentas ni se importan listas.</p>
+<form id="new-idea">
+<label for="idea-title">Nombre del plan</label><input id="idea-title" required maxlength="70" placeholder="Café y tarta, paseo por el casco…">
+<label for="idea-kind">Tipo</label><select id="idea-kind"><option value="food">Comer</option><option value="activity">Hacer algo</option></select>
+<label for="idea-url">Enlace <span>(opcional)</span></label><input type="url" id="idea-url" autocomplete="off" placeholder="https://…" maxlength="1500">
+<p class="notice" id="form-message" role="status"></p><button class="draw" type="submit">Guardar idea</button>
+</form></div>
+<div><h3 class="list-heading">Dentro de la máquina</h3><ul id="idea-list"></ul><button class="quiet" type="button" id="restore">Recuperar ideas de ejemplo</button></div>
+</section>
+</main><footer class="wrap bar"><span>Proyecto experimental</span></footer>
+</body></html>

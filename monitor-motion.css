@@ -1,0 +1,27 @@
+html[data-monitor-transition=enter]{--monitor-duration:740ms}
+html[data-monitor-transition=exit]{--monitor-duration:650ms}
+/* The illustrated room and all its hotspots are captured as one surface.
+   Only the monitor has shared geometry. Doors retain the original dissolve. */
+html[data-monitor-transition] #room-art:not(.expanded) #screen-preview,
+html[data-monitor-transition] #room-art.expanded #screen{view-transition-name:sonia-monitor}
+html[data-monitor-transition] #room-viewport{view-transition-name:sonia-study}
+html[data-monitor-transition]::view-transition{pointer-events:none}
+html[data-monitor-transition]::view-transition-group(sonia-monitor){z-index:4;animation-duration:var(--monitor-duration,740ms);animation-timing-function:cubic-bezier(.42,0,.2,1)}
+html[data-monitor-transition]::view-transition-image-pair(sonia-monitor){isolation:isolate;overflow:clip;background:#F9F9F9}
+html[data-monitor-transition]::view-transition-old(sonia-monitor),html[data-monitor-transition]::view-transition-new(sonia-monitor){mix-blend-mode:normal;object-fit:fill;animation-duration:var(--monitor-duration,740ms);animation-timing-function:ease-in-out}
+html[data-monitor-transition]::view-transition-old(sonia-monitor){z-index:2;animation-name:sonia-monitor-old}
+html[data-monitor-transition]::view-transition-new(sonia-monitor){z-index:1;animation:none;opacity:1}
+@keyframes sonia-monitor-old{0%,14%{opacity:1}72%,100%{opacity:0}}
+
+html[data-monitor-transition]::view-transition-group(root){animation-duration:var(--monitor-duration,740ms);animation-timing-function:cubic-bezier(.42,0,.2,1)}
+html[data-monitor-transition]::view-transition-old(root){animation:sonia-monitor-old var(--monitor-duration,740ms) ease-out both;z-index:2}
+html[data-monitor-transition]::view-transition-new(root){animation:none;opacity:1;z-index:1}
+html[data-monitor-transition]::view-transition-image-pair(sonia-study){overflow:clip;clip-path:inset(0)}
+html[data-monitor-transition]::view-transition-group(sonia-study){z-index:2;animation-duration:var(--monitor-duration,740ms);animation-timing-function:cubic-bezier(.42,0,.2,1)}
+html[data-monitor-transition=enter]::view-transition-old(sonia-study){z-index:2;mix-blend-mode:normal;transform-origin:var(--monitor-origin-x,50%) var(--monitor-origin-y,50%);animation:sonia-scene-near var(--monitor-duration,740ms) cubic-bezier(.42,0,.2,1) both}
+html[data-monitor-transition=enter]::view-transition-new(sonia-study){z-index:1;mix-blend-mode:normal;animation:none;opacity:1}
+@keyframes sonia-scene-near{0%{transform:scale(1);opacity:1}45%{transform:scale(1.035);opacity:.97}100%{transform:scale(1.065);opacity:0}}
+html[data-monitor-transition=exit]::view-transition-old(sonia-study){opacity:0;animation:none}
+html[data-monitor-transition=exit]::view-transition-new(sonia-study){opacity:1;mix-blend-mode:normal;animation:sonia-scene-return var(--monitor-duration,740ms) cubic-bezier(.42,0,.2,1) both}
+@keyframes sonia-scene-return{0%{opacity:.82}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html[data-monitor-transition]::view-transition-group(sonia-monitor),html[data-monitor-transition]::view-transition-old(sonia-monitor),html[data-monitor-transition]::view-transition-new(sonia-monitor),html[data-monitor-transition]::view-transition-old(root),html[data-monitor-transition]::view-transition-new(root),html[data-monitor-transition]::view-transition-group(sonia-study),html[data-monitor-transition]::view-transition-old(sonia-study),html[data-monitor-transition]::view-transition-new(sonia-study){animation:none!important;transform:none!important}}

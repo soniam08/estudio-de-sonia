@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><script>window.addEventListener("pagereveal",event=>{if(event.viewTransition)document.documentElement.dataset.roomTransition="dissolve"});</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La sala de proyectos · El estudio de Sonia</title>
+<link rel="stylesheet" href="./room.css?v=20"><script defer src="../laboratorio/vendor/motion.js"></script><script type="module" src="./room.js?v=public34"></script><link rel="stylesheet" href="../portfolio-typography.css?v=22"><link rel="stylesheet" href="../scene-dissolve.css?v=23"></head>
+<body>
+<header><a href="../" class="brand">El estudio de Sonia</a><nav aria-label="Navegación principal"><a href="../proyectos/">Proyectos</a><a href="../#about">Sobre mí</a><a href="../contacto/">Contacto</a></nav><span>Borrador en revisión</span></header>
+<main>
+<div class="room-controls"><a class="button" href="../#estudio">‹ Estudio</a><h1>Proyectos personales</h1><a class="button" href="../proyectos/">Todos los proyectos</a></div>
+<div class="scene-viewport"><div class="scene" id="scene">
+<picture class="room-picture"><img class="room-image" src="./sala-modelo1-refinado.png" alt="Una sala acogedora con chimenea, una gata siamesa, estantería marfil y pequeños objetos relacionados con los proyectos de Sonia."></picture>
+<svg class="study-screen-glimpse" aria-hidden="true" focusable="false" viewBox="0 0 42 76" preserveAspectRatio="none">
+ <rect width="42" height="76" rx="1" fill="#F9F9F9"/>
+ <image id="study-glimpse-wallpaper" href="../wallpapers/japon.webp" x="0" y="6" width="42" height="64" preserveAspectRatio="xMaxYMid slice"/>
+ <path data-desktop-chrome d="M0 0H42V6H0Z M0 70H42V76H0Z" fill="#F2E3D7"/>
+ <path d="M3 2h7v1.5H3z M34 2h3v1.5h-3z" fill="#796E85" opacity=".8"/>
+ <g fill="#F7DBF0" stroke="#95849F" stroke-width=".45"><path d="M2 12h3l1 1h5v5H2z"/><path d="M2 24h3l1 1h5v5H2z"/><path d="M2 36h3l1 1h5v5H2z"/><path d="M2 48h3l1 1h5v5H2z"/></g>
+ <text x="25" y="38" text-anchor="middle" fill="#64596e" font-family="Georgia,serif" font-size="3.1" font-style="italic">El estudio</text><text x="25" y="42" text-anchor="middle" fill="#64596e" font-family="Georgia,serif" font-size="3.1" font-style="italic">de Sonia</text>
+</svg>
+<img class="capsule-color-layer" src="./capsulas-pastel-edicion.png" alt="" aria-hidden="true">
+<a href="../#estudio" class="spot" id="door" aria-label="Volver al estudio"><span>Volver al estudio</span></a>
+<button class="spot" id="fireplace" type="button" aria-pressed="false" aria-label="Encender la chimenea"><span>Encender chimenea</span></button>
+<div class="fire-effect" id="fire-effect" aria-hidden="true"><div class="embers"></div><svg class="flames" viewBox="0 0 120 96" preserveAspectRatio="xMidYMax meet"><defs>
+<linearGradient id="warm" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#fff0a7"/><stop offset=".36" stop-color="#ffb951"/><stop offset=".72" stop-color="#ef8739"/><stop offset="1" stop-color="#ef7756" stop-opacity=".04"/></linearGradient>
+<linearGradient id="inner" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#fffbe0"/><stop offset=".58" stop-color="#ffe2a1"/><stop offset="1" stop-color="#ffc16b" stop-opacity="0"/></linearGradient></defs>
+<path class="tongue left" d="M25 92C4 80 13 65 21 54C23 67 31 52 28 36C46 53 51 73 38 92Z" fill="url(#warm)"/>
+<path class="tongue middle" d="M45 94C26 80 42 57 53 48C59 37 53 22 65 10C62 30 88 47 79 66C91 61 85 86 73 94Z" fill="url(#warm)"/>
+<path class="tongue right" d="M78 93C65 79 78 67 89 59C93 52 90 43 97 36C96 58 116 72 102 92Z" fill="url(#warm)"/>
+<path class="heart" d="M52 93C41 82 48 69 57 61C66 51 66 44 66 44C80 66 78 82 68 93Z" fill="url(#inner)"/>
+</svg></div>
+<button class="spot" id="cat" type="button" aria-label="Acariciar a Diana"><span>Acariciar a Diana</span></button>
+<div class="cat-hearts" id="cat-hearts" aria-hidden="true"></div>
+<div class="cat-murmur cat-counter" id="cat-murmur" hidden>
+ <svg class="cat-counter-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C9.9 19.2 2 14 2 7.8 2 2 9 .9 12 5.3 15 .9 22 2 22 7.8 22 14 14.1 19.2 12 21Z"/></svg>
+ <span>Caricias a Diana</span><strong id="cat-count">0</strong>
+</div>
+<span id="cat-status" class="cat-status" role="status" aria-live="polite" aria-atomic="true"></span>
+</div></div>
+<footer class="scene-footer"><span>Algunos objetos guardan pequeños proyectos. Explóralos o abre la lista completa.</span><a href="../proyectos/">Ver todos sin explorar</a></footer>
+<details class="mobile-projects" open><summary>Proyectos de la sala</summary><ul id="project-shortcuts"></ul><div class="room-mobile-objects"><button id="mobile-fire" type="button" aria-pressed="false">Encender chimenea</button><button id="mobile-cat" type="button">Acariciar a Diana</button></div></details>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+<button id="close" class="close" type="button" aria-label="Cerrar ficha">×</button><p class="eyebrow">Un proyecto personal</p><h2 id="detail-title"></h2><p id="description"></p><ul id="technologies" aria-label="Tecnologías"></ul><div id="actions"></div>
+</dialog>
+</body></html>

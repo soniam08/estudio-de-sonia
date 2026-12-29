@@ -1,0 +1,15 @@
+/* The selected 240 ms cross-dissolve. Two fully aligned snapshots; never a zoom or white flash.
+   Native cross-document support is progressively enhanced; unsupported browsers navigate directly. */
+@view-transition { navigation: auto; }
+/* Decorative snapshots must never swallow the next pointer action. */
+::view-transition{pointer-events:none}
+@keyframes sonia-room-dissolve { from {opacity:1} to {opacity:0} }
+::view-transition-group(root){animation-duration:240ms;animation-timing-function:ease-out}
+::view-transition-new(root){animation:none;opacity:1;mix-blend-mode:normal;z-index:1}
+::view-transition-old(root){animation:sonia-room-dissolve 240ms ease-out both;mix-blend-mode:normal;z-index:2}
+@media(prefers-reduced-motion:reduce){
+ @view-transition { navigation: none; }
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){
+  animation:none!important;
+ }
+}

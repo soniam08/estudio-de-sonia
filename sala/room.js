@@ -1,0 +1,69 @@
+import { projects } from '../projects.js?v=public34';
+const $=id=>document.getElementById(id);
+const scene=$('scene'),detail=$('detail');
+const spots=[
+ ['PocketShelf','bookshelf'],['Book Showcase','mantel-books'],['Tiny Plans','capsules'],['Huchita','piggy-bank'],['Tiny Focus','timer'],['Park & Pin','keys'],['Soft Reps','notebook'],['Potential Gift','gift']
+];
+const place=(tag,text,className)=>Object.assign(document.createElement(tag),{textContent:text??'',className:className??''});
+function openProject(project,source){
+ if(project.title==='Book Showcase'){location.assign('../libros/?from=sala');return}
+ detail.dataset.origin=source.id||'';
+ $('detail-title').textContent=project.title;
+ $('description').textContent=project.description;
+ $('technologies').replaceChildren(...project.tech.map(t=>place('li',t)));
+ const links=[];
+ if(project.demo){const a=place('a','Probar demo');a.href='../'+project.demo+(project.demo.includes('?')?'&':'?')+'from=sala';links.push(a)}
+ if(project.url){const a=place('a','Ver código en GitHub');a.href=project.url;a.target='_blank';a.rel='noopener noreferrer';links.push(a)}
+ $('actions').replaceChildren(...links);
+ detail.showModal();
+ $('close').focus();
+}
+for(const [title,id] of spots){
+ const project=projects.find(p=>p.title===title);if(!project)continue;
+ const button=place('button','','spot');button.id=id;button.type='button';button.setAttribute('aria-label','Abrir '+title);button.append(place('span',title));
+ button.addEventListener('click',()=>openProject(project,button));scene.append(button);
+ const li=place('li'), shortcut=place('button',title);shortcut.type='button';shortcut.id='shortcut-'+id;shortcut.addEventListener('click',()=>openProject(project,shortcut));li.append(shortcut);$('project-shortcuts').append(li)
+}
+$('close').addEventListener('click',()=>detail.close());
+detail.addEventListener('click',e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}});
+detail.addEventListener('close',()=>document.getElementById(detail.dataset.origin)?.focus());
+$('fireplace').addEventListener('click',()=>{
+ const on=$('fire-effect').classList.toggle('on');$('fireplace').setAttribute('aria-pressed',String(on));$('fireplace').setAttribute('aria-label',on?'Apagar la chimenea':'Encender la chimenea');$('fireplace').querySelector('span').textContent=on?'Apagar chimenea':'Encender chimenea';$('mobile-fire').textContent=on?'Apagar chimenea':'Encender chimenea';$('mobile-fire').setAttribute('aria-pressed',String(on));
+});
+// Diana's little discovery stays hidden until the first pet of this visit.
+const catStorageKey='sonia-salon-diana-pets-v1';
+const catMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const counter=$('cat-murmur'),countText=$('cat-count'),catStatus=$('cat-status'),hearted=$('cat-hearts');
+let pets=0;
+try {
+ const raw=Number(localStorage.getItem(catStorageKey));
+ if(Number.isSafeInteger(raw)&&raw>=0)pets=raw;
+} catch { /* The interaction still works with blocked browser storage. */ }
+const formatPets=new Intl.NumberFormat('es-ES');
+function petDiana(){
+ if(pets<Number.MAX_SAFE_INTEGER)pets++;
+ try {localStorage.setItem(catStorageKey,String(pets))} catch {}
+ countText.textContent=formatPets.format(pets);
+ counter.hidden=false;
+ catStatus.textContent=pets===1?'Diana ha recibido una caricia.':('Diana ha recibido '+formatPets.format(pets)+' caricias.');
+ if(catMotion.matches){hearted.replaceChildren();return}
+ // One short heart per click; old hearts disappear, so rapid taps never build a queue.
+ while(hearted.childElementCount>=4)hearted.firstElementChild.remove();
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');
+ svg.setAttribute('class','cat-float-heart');
+ const heart=document.createElementNS('http://www.w3.org/2000/svg','path');
+ heart.setAttribute('d','M12 21C9.9 19.2 2 14 2 7.8 2 2 9 .9 12 5.3 15 .9 22 2 22 7.8 22 14 14.1 19.2 12 21Z');
+ svg.append(heart);
+ svg.style.setProperty('--pet-drift',((pets%3)-1)*12+'px');
+ svg.addEventListener('animationend',()=>svg.remove(),{once:true});
+ hearted.append(svg);
+}
+$('cat').addEventListener('click',petDiana);
+catMotion.addEventListener?.('change',()=>{if(catMotion.matches)hearted.replaceChildren()});
+
+$('mobile-fire').addEventListener('click',()=>$('fireplace').click());
+$('mobile-cat').addEventListener('click',()=>$('cat').click());
+
+// The glimpse through the doorway follows the selected wallpaper on the same browser.
+{ const glimpse=document.getElementById('study-glimpse-wallpaper');if(glimpse){let name='japon';try{const choice=localStorage.getItem('sonia-studio-wallpaper-v3');if(['japon','gaming','serio','siames'].includes(choice))name=choice}catch{};glimpse.setAttribute('href','../wallpapers/'+name+(name==='serio'?'.svg':'.webp'));glimpse.parentElement.querySelector('[data-desktop-chrome]')?.setAttribute('fill',({japon:'#F2E3D7',gaming:'#251B42',serio:'#E5E5DF',siames:'#EFE4E1'})[name]);if(name==='gaming')glimpse.parentElement.querySelectorAll('text').forEach(t=>t.setAttribute('fill','#F7E5FB'));} }

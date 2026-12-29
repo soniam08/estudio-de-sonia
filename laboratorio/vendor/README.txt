@@ -1,0 +1,1 @@
+Third-party runtime bundles: Motion 15.0.3 (MIT), GSAP 3.15.1 (standard no-charge license https://gsap.com/standard-license), PageFlip 2.0.7 (MIT). Bundles locales de paquetes npm. Consulta los avisos de licencia correspondientes.

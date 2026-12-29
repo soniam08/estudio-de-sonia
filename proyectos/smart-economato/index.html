@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Economato · Caso de estudio · El estudio de Sonia</title>
+<meta name="description" content="Caso de estudio del trabajo frontend de Sonia Martínez en Smart Economato y su rediseño independiente de inventario y escandallos.">
+<link rel="stylesheet" href="../projects.css?v=24"><link rel="stylesheet" href="../../portfolio-typography.css?v=22"><link rel="stylesheet" href="./case.css">
+<script type="module" src="./case.js"></script>
+</head>
+<body class="case-page">
+<a class="case-skip" href="#case-main">Saltar al contenido</a>
+<header><a href="../../" class="brand">El estudio de Sonia</a><nav aria-label="Navegación"><a id="back" href="../">Proyectos</a><a href="../../#about">Sobre mí</a><a href="../../contacto/">Contacto</a></nav></header>
+<main id="case-main">
+<section class="case-intro">
+<p class="eyebrow">Proyecto académico colaborativo · Rediseño independiente posterior</p>
+<h1>Smart Economato</h1>
+<p class="case-subtitle">Gestión de inventario y recetas</p>
+<p class="case-lead">Una aplicación para organizar las existencias, los movimientos y los costes de un economato. Mi reto en el equipo de DAW fue convertir la información operativa en pantallas coherentes. Después de terminar el ciclo, retomé dos flujos para explorar una experiencia más clara sin reemplazar el trabajo de mi equipo.</p>
+<dl class="case-facts">
+<div><dt>Mi papel</dt><dd>Desarrollo frontend y diseño responsive</dd></div>
+<div><dt>Proyecto original</dt><dd>React · TypeScript · Tailwind CSS</dd></div>
+<div><dt>Rediseño de 2026</dt><dd>React · TypeScript · Ant Design</dd></div>
+</dl>
+<div class="case-actions"><a class="action case-primary" id="demo-link" href="../../demo/?app=smart-economato">Probar demo</a><a class="action secondary" href="https://github.com/soniam08/smart-economato-redesign" target="_blank" rel="noopener noreferrer">Ver código del rediseño</a><a class="action secondary" href="https://github.com/Pabloohdez/smart-economato-main" target="_blank" rel="noopener noreferrer">Proyecto académico original</a></div>
+</section>
+<section class="case-section" aria-labelledby="context-heading">
+<h2 id="context-heading">Mi aportación al proyecto académico</h2>
+<p>Trabajé en el frontend dentro del entorno de desarrollo con Docker. Me centré en la presentación visual, la coherencia de las pantallas y su adaptación a diferentes tamaños, no en la autoría del backend ni de toda la aplicación.</p>
+<ul class="case-list"><li>Creación de la página de escandallos y ajustes del modal de recetas.</li><li>Historial de movimientos responsive, iconografía de alérgenos y coherencia de botones y acciones.</li><li>Corrección de solapamientos, scroll y paginación en tablas de ingredientes.</li><li>Integración del logo del equipo en el acceso.</li></ul>
+</section>
+<section class="case-section" aria-labelledby="compare-heading">
+<h2 id="compare-heading">Inventario: antes y propuesta</h2>
+<p>Las capturas proceden de las aplicaciones que se ejecutaron en local, a 2880 × 2680 px, con la misma muestra de ocho productos ficticios. El original utilizó una API simulada. La propuesta convierte el listado en una vista centrada en decidir qué requiere atención. No se conectó a datos reales.</p>
+<div class="comparison">
+<figure><figcaption><strong>Antes</strong><span>Proyecto académico · Tailwind CSS</span></figcaption><a href="./inventario-original.png" target="_blank" rel="noopener" aria-label="Ver a tamaño completo la captura HD del inventario académico"><img src="./inventario-original.png" width="2880" height="2680" loading="lazy" decoding="async" alt="Inventario del proyecto académico: listado con referencia, familia, proveedor, existencias y acciones"></a><a class="full-image" href="./inventario-original.png" target="_blank" rel="noopener">Ver captura original en HD</a></figure>
+<figure><figcaption><strong>Después</strong><span>Rediseño independiente · Ant Design</span></figcaption><a href="./inventario-redesign.png" target="_blank" rel="noopener" aria-label="Ver a tamaño completo la captura HD del rediseño"><img src="./inventario-redesign.png" width="2880" height="2680" loading="lazy" decoding="async" alt="Inventario rediseñado: resumen de existencias, gráfico de disponibilidad, filtros y tabla"></a><a class="full-image" href="./inventario-redesign.png" target="_blank" rel="noopener">Ver propuesta en HD</a></figure>
+</div>
+<h3>Decisiones de interfaz</h3>
+<ol class="case-decisions"><li><strong>Priorizar lo que requiere atención.</strong><p>Un gráfico de disponibilidad y un resumen calculado de inventario permiten detectar los estados antes de entrar al listado.</p></li><li><strong>Consultar sin perder contexto.</strong><p>Búsqueda por producto, referencia o proveedor, filtros combinables, ficha lateral, ordenación y borrado con confirmación.</p></li><li><strong>Comprender recetas y costes.</strong><p>Consulta por ingrediente, fichas de recetas, costes y margen. El rediseño incorpora validaciones y persistencia local en el navegador.</p></li></ol>
+<figure class="recipe-capture"><figcaption><strong>Escandallos y recetas</strong><span>Propuesta independiente · Ant Design</span></figcaption><a href="./escandallos-redesign.png" target="_blank" rel="noopener"><img src="./escandallos-redesign.png" width="2880" height="2680" loading="lazy" decoding="async" alt="Vista rediseñada de escandallos con costes, margen y listado de recetas"></a><a class="full-image" href="./escandallos-redesign.png" target="_blank" rel="noopener">Ver captura de escandallos en HD</a></figure>
+</section>
+<section class="case-section" aria-labelledby="proof-heading">
+<h2 id="proof-heading">Qué puedo demostrar</h2>
+<p>El rediseño es una demo frontend funcional, no una maqueta estática. Se conservó la identidad visual del proyecto original y se separó la propuesta para no afectar al equipo.</p>
+<div class="test-result"><strong>11/11 pruebas unitarias superadas</strong><p>Verificadas el 28 de diciembre de 2026: indicadores, filtros, búsqueda, referencias únicas, cálculo del margen, validación de datos y recuperación ante guardados corruptos o inaccesibles. <a href="https://github.com/soniam08/smart-economato-redesign/blob/main/src/domain.test.ts" target="_blank" rel="noopener noreferrer">Consultar las pruebas</a>.</p></div>
+<p class="limits"><strong>Límites:</strong> no se han medido tiempos de uso, satisfacción, reducción de errores ni impacto real. La demo utiliza datos ficticios; los módulos distintos del inventario y los escandallos son contexto visual. No me atribuyo el backend, la base de datos ni contribuciones de otras personas.</p>
+</section>
+<section class="case-section" aria-labelledby="learning-heading">
+<h2 id="learning-heading">Lo que aprendí</h2>
+<p>Un frontend de gestión no necesita más componentes para aportar valor: necesita ordenar la información según las decisiones de quien lo utiliza. Aprendí también la importancia de probar integraciones, cuidar la experiencia responsive y separar la lógica del dominio de la presentación.</p>
+<h3>Evidencias del proyecto académico</h3>
+<ul class="case-evidence">
+<li><a href="https://github.com/Pabloohdez/smart-economato-main/commit/8d8fc222a0ed2dbe82560fbf0ca5829422da4f91" target="_blank" rel="noopener noreferrer">Página inicial de escandallos · 10 de febrero</a></li>
+<li><a href="https://github.com/Pabloohdez/smart-economato-main/commit/46ae8d0cbc96ea305d77eb285551df01c50ed77c" target="_blank" rel="noopener noreferrer">Historial responsive · 11 de febrero</a></li>
+<li><a href="https://github.com/Pabloohdez/smart-economato-main/commit/c5a787b3bf5a8956dcbf0276d22e28291230d0c8" target="_blank" rel="noopener noreferrer">Iconos de alérgenos · 11 de febrero</a></li>
+<li><a href="https://github.com/Pabloohdez/smart-economato-main/commit/8cebc3be602076334a45977d311f0521077ad908" target="_blank" rel="noopener noreferrer">Estilo homogéneo de búsqueda · 11 de febrero</a></li>
+<li><a href="https://github.com/Pabloohdez/smart-economato-main/commit/c98eccfd04487e365b5bb43e9f5b5f32e25adc8a" target="_blank" rel="noopener noreferrer">Modal y tablas de escandallos · 24 de abril</a></li>
+<li><a href="https://github.com/Pabloohdez/smart-economato-main/commit/34e30b4991219af3ab00ac949c23e21fd0c7620b" target="_blank" rel="noopener noreferrer">Logo en el login · 25 de abril</a></li>
+</ul>
+</section>
+</main><footer><a id="back-footer" href="../">Ver todos los proyectos</a><span>Sonia Martínez · Frontend Developer</span></footer>
+</body></html>

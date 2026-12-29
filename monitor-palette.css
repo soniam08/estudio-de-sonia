@@ -1,0 +1,48 @@
+/* About is a typographic personal page within the same full-screen window. */
+#room-art.expanded #screen .about-window{background:#f8efed}
+#room-art.expanded #screen .about-body{overflow-y:auto;padding:0;color:#52374a}
+#room-art.expanded #screen .about-editorial{
+ max-width:1100px;margin:auto;padding:clamp(1.5rem,5vw,4.2rem) clamp(1.25rem,4vw,3rem);
+ display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(1.6rem,6vw,5rem);align-items:start
+}
+#room-art.expanded #screen .about-kicker{font-size:.77rem;letter-spacing:.065em;text-transform:uppercase;font-weight:650;color:#715468;margin:0 0 .9rem}
+#room-art.expanded #screen .about-introduction h3{font:400 clamp(2.7rem,6vw,5.25rem)/1.07 var(--serif);letter-spacing:-.04em;margin:0 0 1.2rem;color:#52374a}
+#room-art.expanded #screen .about-lead{font:400 clamp(1.18rem,2.1vw,1.8rem)/1.38 var(--serif);color:#835067;max-width:29ch;margin:0 0 1.2rem}
+#room-art.expanded #screen .about-introduction > p:not(.about-kicker,.about-lead){line-height:1.75;color:#715468;max-width:49ch;margin:0 0 1.5rem}
+#room-art.expanded #screen .about-experience{border-left:1px solid #e4ced1;padding-left:clamp(1.25rem,3vw,2.4rem);align-self:center}
+#room-art.expanded #screen .about-experience-item + .about-experience-item{border-top:1px solid #e4ced1;margin-top:1.2rem;padding-top:1.2rem}
+#room-art.expanded #screen .about-experience-item h4{font:500 1.35rem var(--serif);color:#52374a;margin:0 0 .45rem}
+#room-art.expanded #screen .about-experience-item p{line-height:1.6;color:#715468;margin:0}
+#room-art.expanded #screen .about-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+#room-art.expanded #screen .about-actions .window-link{min-height:44px;background:#835067;color:white;border:1px solid #835067;padding:.6rem 1rem;margin:0}
+#room-art.expanded #screen .about-actions .window-link + .window-link{background:#f0dce5;color:#6e3d56;border-color:#d5b5c3}
+@media(max-width:680px){
+ #room-art.expanded #screen .about-editorial{grid-template-columns:1fr;gap:2rem;padding:1.4rem 1.2rem}
+ #room-art.expanded #screen .about-experience{border-left:0;border-top:1px solid #e4ced1;padding:1.4rem 0 0}
+}
+
+#room-art.expanded #screen #window-title:focus{outline:none}
+
+#room-art.expanded #screen{background:#F9F9F9;color:#393047}
+#room-art.expanded #screen :is(.screen-menu,.screen-footer){background:#F7DBF0;color:#393047}
+#room-art.expanded #screen .screen-date{color:#393047}
+#room-art.expanded #screen .close-computer{background:#F9F9F9;color:#393047;border-color:#BEAEE2}
+#room-art.expanded #screen :is(.catalog-window,.monitor-catalog,.about-window){background:#F9F9F9;color:#393047}
+#room-art.expanded #screen .catalog-window .window-head{background:#F9F9F9;border-color:#BEAEE2}
+#room-art.expanded #screen .catalog-window .close-window{background:#CDF0EA;border-color:#CDF0EA;color:#393047}
+#room-art.expanded #screen .catalog-window .close-window:hover{background:#BEAEE2}
+#room-art.expanded #screen .about-body{color:#393047}
+#room-art.expanded #screen .about-introduction h3,
+#room-art.expanded #screen .about-experience-item h4{color:#393047}
+#room-art.expanded #screen .about-kicker,
+#room-art.expanded #screen .about-introduction > p:not(.about-kicker,.about-lead),
+#room-art.expanded #screen .about-experience-item p{color:#62576A}
+#room-art.expanded #screen .about-lead{color:#393047;background:#F7DBF0;padding:.85rem 1rem;border-radius:4px}
+#room-art.expanded #screen .about-experience,
+#room-art.expanded #screen .about-experience-item + .about-experience-item{border-color:#D8D2DF}
+#room-art.expanded #screen .about-actions .window-link{background:#BEAEE2;border-color:#BEAEE2;color:#393047}
+#room-art.expanded #screen .about-actions .window-link + .window-link{background:#CDF0EA;border-color:#CDF0EA;color:#393047}
+#room-art.expanded #screen .desktop-folders .folder-back{fill:#BEAEE2;stroke:#62576A}
+#room-art.expanded #screen .desktop-folders .folder-front{fill:#F7DBF0;stroke:#62576A}
+#room-art.expanded #screen .desktop-wallpaper span{color:#393047}
+html[data-monitor-transition]::view-transition-image-pair(sonia-monitor){background:#F9F9F9}

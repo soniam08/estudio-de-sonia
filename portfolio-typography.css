@@ -1,0 +1,20 @@
+/* Approved display face. Keep all supporting text and app controls readable in system sans. */
+@font-face {
+ font-family:"Playfair Display";
+ src:url("./assets/fonts/playfair-display-bold.ttf") format("truetype");
+ font-weight:700;
+ font-style:normal;
+ font-display:swap;
+}
+:root{--portfolio-display:"Playfair Display",Georgia,serif}
+.wordmark,.brand,.intro h1,#room-title,#garden-title,.room-controls h1,
+main h1,main h2,main h3{
+ font-family:var(--portfolio-display);
+ font-weight:700;
+}
+#window-title,.screen-menu,.screen-footer,.screen-preview,.screen-preview *{
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media(max-width:600px){
+ .wordmark,.brand{letter-spacing:-.02em}
+}
