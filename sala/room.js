@@ -2,7 +2,7 @@ import { projects } from '../projects.js?v=public34';
 const $=id=>document.getElementById(id);
 const scene=$('scene'),detail=$('detail');
 const spots=[
- ['PocketShelf','bookshelf'],['Book Showcase','mantel-books'],['Tiny Plans','capsules'],['Huchita','piggy-bank'],['Tiny Focus','timer'],['Park & Pin','keys'],['Soft Reps','notebook'],['Potential Gift','gift']
+ ['PocketShelf','bookshelf'],['Book Showcase','mantel-books'],['RandomPlan','capsules'],['Huchita','piggy-bank'],['Tiny Focus','timer'],['Park & Pin','keys'],['Gym Notes','notebook'],['Potential Gift','gift']
 ];
 const place=(tag,text,className)=>Object.assign(document.createElement(tag),{textContent:text??'',className:className??''});
 function openProject(project,source){

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es" class="personal-demo" data-project="soft-reps"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Soft Reps · Diario de gimnasio</title>
+<html lang="es" class="personal-demo" data-project="soft-reps"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Gym Notes · Diario de gimnasio</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="../../personal-demo-header.css?v=1"><script defer src="../../personal-demo-header.js?v=1"></script></head>
-<body><header class="personal-mast" aria-label="Cabecera de la aplicación"><div class="personal-mast-inner"><a class="personal-back" id="project-back" href="../../proyectos/" target="_top">‹ Proyectos</a><a class="personal-brand" href="#inicio">Soft <em>Reps</em></a><div class="personal-actions"><span class="status">Diario de gimnasio · datos de ejemplo</span></div><a class="personal-home" href="../../" target="_top">Inicio</a></div></header><div class="shell">
+<body><header class="personal-mast" aria-label="Cabecera de la aplicación"><div class="personal-mast-inner"><a class="personal-back" id="project-back" href="../../proyectos/" target="_top">‹ Proyectos</a><a class="personal-brand" href="#inicio">Gym <em>Notes</em></a><div class="personal-actions"><span class="status">Diario de gimnasio · datos de ejemplo</span></div><a class="personal-home" href="../../" target="_top">Inicio</a></div></header><div class="shell">
 
 
-<div id="gym-tabs" class="gym-tabs" role="tablist" aria-label="Secciones de Soft Reps">
+<div id="gym-tabs" class="gym-tabs" role="tablist" aria-label="Secciones de Gym Notes">
 <button type="button" class="gym-tab" id="tab-training" role="tab" aria-selected="true" aria-controls="panel-training">Entrenamiento</button>
 <button type="button" class="gym-tab" id="tab-health" role="tab" aria-selected="false" aria-controls="panel-health" tabindex="-1">Salud</button>
 </div>
@@ -48,7 +48,7 @@
 <p class="health-summary" id="health-day-summary" role="status"></p>
 </section>
 </div>
-<p class="hint health-privacy">Los pasos se introducen a mano. Soft Reps no accede al podómetro. Lo que anotas se guarda solo en este navegador.</p>
+<p class="hint health-privacy">Los pasos se introducen a mano. Gym Notes no accede al podómetro. Lo que anotas se guarda solo en este navegador.</p>
 </section>
 </main><p id="toast" class="state toast" role="status"></p><footer class="foot">Primera versión. Las máquinas, sus fotos y el historial se guardan en este navegador. Los registros iniciales son ficticios.</footer></div>
 <dialog class="dialog" id="machine-dialog" aria-labelledby="new-title"><form id="machine-form"><h2 id="new-title">Nueva máquina</h2><label>Nombre de la máquina<input id="name" required maxlength="45" placeholder="Ej. Prensa de piernas"></label><div class="media-actions"><p class="hint">Foto de la máquina (opcional)</p><div class="actions"><button type="button" class="btn quiet" id="machine-camera">Hacer foto</button><button type="button" class="btn quiet" id="machine-gallery">Elegir imagen</button></div><input hidden id="photo" type="file" accept="image/*" capture="environment"><input hidden id="photo-gallery" type="file" accept="image/*"><p class="hint">La foto te sirve para identificarla. La detección automática aún no está activada.</p><img id="photo-preview" class="photo-preview" alt="Vista previa de la máquina" hidden><p id="photo-state" class="state" role="status"></p></div><div class="actions"><button type="button" class="btn quiet" data-close="machine-dialog">Cancelar</button><button type="submit" class="btn primary">Guardar máquina</button></div></form></dialog>

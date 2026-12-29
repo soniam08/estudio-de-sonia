@@ -10,6 +10,10 @@ python3 -m http.server 8000
 
 Abre el sitio en el puerto indicado. No hay servidor de aplicación ni configuración de secretos requerida. GitHub Pages puede servir la raíz de la rama; las aplicaciones usan rutas relativas al sitio.
 
+## Proyectos personales destacados
+
+Gym Notes (diario de gimnasio) y RandomPlan (selector de planes al azar) son dos demos interactivas integradas.
+
 ## Datos y muestras
 
 Las demos se ejecutan localmente con datos ficticios o introducidos por cada visitante. El almacenamiento del navegador no es una base de datos compartida. Los libros incluyen únicamente portadas y selecciones de páginas de muestra, no archivos íntegros.
