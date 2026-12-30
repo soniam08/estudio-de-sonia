@@ -62,6 +62,7 @@ function demoLink(link,route){link.href=demoHref(route);if(embedded)link.target=
 function render(project){
  const article=node('article','',embedded||project.featured?'project featured-project':'project catalog-project');
  if(personal.includes(project))article.dataset.identity=project.title;
+ if(project.codeOnly)article.classList.add('code-only');
  const title=node('h3',project.title);
  const summary=node('div','','summary');
  const tech=node('ul','','technologies');
@@ -70,7 +71,7 @@ function render(project){
  summary.append(title,node('p',project.description),tech);
  const actions=node('div','','actions');
  if(project.demo){const link=node('a','Probar demo','action');demoLink(link,project.demo);link.setAttribute('aria-label','Probar demo de '+project.title);actions.append(link)}
- if(project.url){actions.append(external('Ver código',project.url,'Ver código de '+project.title+' en GitHub'))}
+ if(project.url){actions.append(external(project.codeOnly?'Ver en GitHub':'Ver código',project.url,'Ver código de '+project.title+' en GitHub'))}
  else if(project.source){const link=node('a','Ver código','action secondary');link.href='./codigo/?app='+project.source+(embedded?'&from=ordenador-personal':'&from=proyectos');if(embedded)link.target='_top';link.setAttribute('aria-label','Ver código real de '+project.title);actions.append(link)}
 
  if(project.preview){
@@ -114,7 +115,7 @@ function render(project){
    if(project.original)extras.append(external('Proyecto académico original',project.original,'Ver repositorio académico original','extra-link'));
    if(project.interactive){const a=node('a','Pokédex roja interactiva','extra-link');demoLink(a,project.interactive);extras.append(a)}
    content.append(extras);
- }else if(project.featured||personal.includes(project)){const spacer=node('div','','project-extra');spacer.setAttribute('aria-hidden','true');content.append(spacer);}
+ }else if(!project.codeOnly&&(project.featured||personal.includes(project))){const spacer=node('div','','project-extra');spacer.setAttribute('aria-hidden','true');content.append(spacer);}
  article.append(content);
  return article;
 }

@@ -72,3 +72,12 @@ html.embedded-monitor .monitor-links{margin:.65rem 0 1.5rem;padding-top:0;border
 @media (max-width:680px){#featured .project-extra[aria-hidden="true"]{display:none}}
 
 .catalog-skip{position:fixed;left:1rem;top:-150px;z-index:10;background:#fff;color:#513144;padding:.7rem 1rem;border:1px solid #513144;border-radius:.35rem;text-decoration:underline}.catalog-skip:focus{top:1rem}.catalog-skip:focus-visible{outline:2px solid #513144;outline-offset:3px}#catalog-main:focus{outline:none}
+
+/* Code-only project: a compact link, not an empty preview tile. */
+.project.code-only{grid-column:1/-1}
+html .project.code-only .project-content{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:1.2rem}
+html .project.code-only .summary{min-width:0}
+html .project.code-only .actions{display:flex;flex:0 0 auto;margin:0}
+html .project.code-only .action{width:auto;min-width:9.5rem}
+@media(min-width:681px){html:not(.embedded-monitor) #featured:has(.code-only){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){html .project.code-only .project-content{flex-direction:column;align-items:stretch;gap:.8rem}html .project.code-only .action{width:100%;min-width:0}}
