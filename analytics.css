@@ -1,0 +1,20 @@
+/* Approved compact, non-modal consent notice. The two choices have equal visual weight. */
+.analytics-consent{position:fixed;right:clamp(12px,1.7vw,24px);bottom:clamp(12px,1.7vw,24px);z-index:1000;width:min(446px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:18px 20px 14px;border:1px solid #d6bfc5;border-radius:9px;background:#fff9f6;box-shadow:0 6px 24px #49293435;color:#513748;font:16px/1.45 system-ui,sans-serif}
+.analytics-consent[hidden]{display:none!important}
+.analytics-consent h2{margin:0 0 5px;color:#513748;font:700 21px/1.2 system-ui,sans-serif}
+.analytics-consent>p{margin:0 0 5px;color:#624b57;font-size:15px;line-height:1.4}
+.analytics-details{margin:5px 0 9px;color:#624b57;font-size:13px}
+.analytics-details summary{cursor:pointer;color:#815069;text-decoration:underline;text-underline-offset:2px;list-style:none}
+.analytics-details summary::-webkit-details-marker{display:none}
+.analytics-details p{margin:9px 0}
+.analytics-details a{color:#713e57;overflow-wrap:anywhere}
+.analytics-sources{display:flex;flex-direction:column;gap:4px}
+.analytics-status:empty{display:none}
+.analytics-status{font-size:13px;color:#624b57}
+.analytics-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.analytics-actions button{min-height:44px;padding:7px 10px;border:1px solid #cbaab8;border-radius:5px;background:#f5e7eb;color:#57354a;text-align:center;font:700 15px/1.2 system-ui,sans-serif;cursor:pointer}
+.analytics-actions button:hover:not(:disabled){background:#ebd5de}
+.analytics-actions button:disabled{opacity:.55;cursor:not-allowed}
+.analytics-actions button:focus-visible,.analytics-settings:focus-visible,.analytics-details summary:focus-visible{outline:2px solid #713e57;outline-offset:3px}
+.analytics-settings{border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;white-space:normal;padding:5px 0}
+@media(max-width:480px){.analytics-consent{padding:14px 15px 12px}.analytics-consent h2{font-size:19px}.analytics-consent>p{font-size:14px}.analytics-actions{gap:8px}}

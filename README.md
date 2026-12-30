@@ -16,6 +16,10 @@ La navegación, las fichas, el estudio, el salón, Sobre mí, el contacto y el c
 
 Pruebas: `node --test tests/language.test.mjs`.
 
+## Medición de audiencia opcional
+
+La analítica privada de Cloudflare Web Analytics se carga solo después de aceptar estadísticas. Se respeta Do Not Track y Global Privacy Control; la elección se guarda localmente durante un máximo de 180 días. Se excluyen iframes, vistas previas y demos. No se añade ningún contador visible ni se transmiten registros de las aplicaciones.
+
 ## Proyectos personales destacados
 
 Gym Notes (diario de gimnasio) y RandomPlan (selector de planes al azar) son dos demos interactivas integradas.
