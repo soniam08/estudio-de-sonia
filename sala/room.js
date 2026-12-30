@@ -1,15 +1,16 @@
+import { t, language, projectLabel } from '../language.js?v=1';
 import { projects } from '../projects.js?v=public34';
 const $=id=>document.getElementById(id);
 const scene=$('scene'),detail=$('detail');
 const spots=[
  ['PocketShelf','bookshelf'],['Book Showcase','mantel-books'],['RandomPlan','capsules'],['Huchita','piggy-bank'],['Tiny Focus','timer'],['Park & Pin','keys'],['Gym Notes','notebook'],['Potential Gift','gift']
 ];
-const place=(tag,text,className)=>Object.assign(document.createElement(tag),{textContent:text??'',className:className??''});
+const place=(tag,text,className)=>Object.assign(document.createElement(tag),{textContent:t(text??''),className:className??''});
 function openProject(project,source){
  if(project.title==='Book Showcase'){location.assign('../libros/?from=sala');return}
  detail.dataset.origin=source.id||'';
- $('detail-title').textContent=project.title;
- $('description').textContent=project.description;
+ $('detail-title').textContent=projectLabel(project);
+ $('description').textContent=t(project.description);
  $('technologies').replaceChildren(...project.tech.map(t=>place('li',t)));
  const links=[];
  if(project.demo){const a=place('a','Probar demo');a.href='../'+project.demo+(project.demo.includes('?')?'&':'?')+'from=sala';links.push(a)}
@@ -20,7 +21,7 @@ function openProject(project,source){
 }
 for(const [title,id] of spots){
  const project=projects.find(p=>p.title===title);if(!project)continue;
- const button=place('button','','spot');button.id=id;button.type='button';button.setAttribute('aria-label','Abrir '+title);button.append(place('span',title));
+ const button=place('button','','spot');button.id=id;button.type='button';button.setAttribute('aria-label',t('Abrir {name}',{name:projectLabel(project)}));button.append(place('span',title));
  button.addEventListener('click',()=>openProject(project,button));scene.append(button);
  const li=place('li'), shortcut=place('button',title);shortcut.type='button';shortcut.id='shortcut-'+id;shortcut.addEventListener('click',()=>openProject(project,shortcut));li.append(shortcut);$('project-shortcuts').append(li)
 }
@@ -28,7 +29,7 @@ $('close').addEventListener('click',()=>detail.close());
 detail.addEventListener('click',e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}});
 detail.addEventListener('close',()=>document.getElementById(detail.dataset.origin)?.focus());
 $('fireplace').addEventListener('click',()=>{
- const on=$('fire-effect').classList.toggle('on');$('fireplace').setAttribute('aria-pressed',String(on));$('fireplace').setAttribute('aria-label',on?'Apagar la chimenea':'Encender la chimenea');$('fireplace').querySelector('span').textContent=on?'Apagar chimenea':'Encender chimenea';$('mobile-fire').textContent=on?'Apagar chimenea':'Encender chimenea';$('mobile-fire').setAttribute('aria-pressed',String(on));
+ const on=$('fire-effect').classList.toggle('on');$('fireplace').setAttribute('aria-pressed',String(on));$('fireplace').setAttribute('aria-label',t(on?'Apagar la chimenea':'Encender la chimenea'));$('fireplace').querySelector('span').textContent=t(on?'Apagar chimenea':'Encender chimenea');$('mobile-fire').textContent=t(on?'Apagar chimenea':'Encender chimenea');$('mobile-fire').setAttribute('aria-pressed',String(on));
 });
 // Diana's little discovery stays hidden until the first pet of this visit.
 const catStorageKey='sonia-salon-diana-pets-v1';
@@ -39,13 +40,13 @@ try {
  const raw=Number(localStorage.getItem(catStorageKey));
  if(Number.isSafeInteger(raw)&&raw>=0)pets=raw;
 } catch { /* The interaction still works with blocked browser storage. */ }
-const formatPets=new Intl.NumberFormat('es-ES');
+const formatPets=new Intl.NumberFormat(language==='en'?'en-GB':'es-ES');
 function petDiana(){
  if(pets<Number.MAX_SAFE_INTEGER)pets++;
  try {localStorage.setItem(catStorageKey,String(pets))} catch {}
  countText.textContent=formatPets.format(pets);
  counter.hidden=false;
- catStatus.textContent=pets===1?'Diana ha recibido una caricia.':('Diana ha recibido '+formatPets.format(pets)+' caricias.');
+ catStatus.textContent=pets===1?t('Diana ha recibido una caricia.'):t('Diana ha recibido {count} caricias.',{count:formatPets.format(pets)});
  if(catMotion.matches){hearted.replaceChildren();return}
  // One short heart per click; old hearts disappear, so rapid taps never build a queue.
  while(hearted.childElementCount>=4)hearted.firstElementChild.remove();

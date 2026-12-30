@@ -1,3 +1,4 @@
+import { t, withLanguage } from './language.js?v=1';
 import { touchPond } from './pond-life.js';
 import { projects } from './projects.js?v=public34';
 import { createMonitorMotion } from './monitor-motion.js?v=3';
@@ -80,15 +81,15 @@ function routeFromHash() {
 }
 function el(tag, className, text) {
   const node=document.createElement(tag); if(className)node.className=className;
-  if(text!==undefined)node.textContent=text; return node;
+  if(text!==undefined)node.textContent=t(text); return node;
 }
 function externalLink(title,url){
   const a=el('a','window-link',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
 function showProjects(name='projects') {
   const catalog=el('iframe','monitor-catalog');
-  catalog.title=name==='personal'?'Mis proyectos personales':'Mis proyectos profesionales';
-  catalog.src='./proyectos/?embed=1'+(name==='personal'?'&view=personal':'');
+  catalog.title=t(name==='personal'?'Mis proyectos personales':'Mis proyectos profesionales');
+  catalog.src=withLanguage('./proyectos/?embed=1'+(name==='personal'?'&view=personal':''));
   windowBody.replaceChildren(catalog);
 }
 function openWindow(name, focus=true) {
@@ -101,8 +102,8 @@ function openWindow(name, focus=true) {
   windowPanel.classList.toggle('about-window',name==='about');
   windowBody.classList.toggle('catalog-body',['projects','personal','contact'].includes(name));
   windowBody.classList.toggle('about-body',name==='about');
-  windowTitle.textContent={projects:'Mis proyectos profesionales',personal:'Mis proyectos personales',about:'Sobre mí',contact:'Contacto'}[name];
-  const close=$('#close-window');const closeToGarden=isGardenOrigin();close.textContent=closeToGarden?'‹ Jardín':fullWindow?'‹ Escritorio':'×';close.setAttribute('aria-label',closeToGarden?'Volver al jardín':fullWindow?'Volver al escritorio':'Cerrar ventana');
+  windowTitle.textContent=t({projects:'Mis proyectos profesionales',personal:'Mis proyectos personales',about:'Sobre mí',contact:'Contacto'}[name]);
+  const close=$('#close-window');const closeToGarden=isGardenOrigin();close.textContent=t(closeToGarden?'‹ Jardín':fullWindow?'‹ Escritorio':'×');close.setAttribute('aria-label',t(closeToGarden?'Volver al jardín':fullWindow?'Volver al escritorio':'Cerrar ventana'));
   if(name==='projects'||name==='personal') showProjects(name);
   if(name==='about'){
     const wrapper=el('div','about-editorial');
@@ -125,8 +126,8 @@ function openWindow(name, focus=true) {
   }
   if(name==='contact'){
     const contact=el('iframe','monitor-catalog');
-    contact.title='Contacto de Sonia Martínez';
-    contact.src='./contacto/?embed=1';
+    contact.title=t('Contacto de Sonia Martínez');
+    contact.src=withLanguage('./contacto/?embed=1');
     contact.allow='clipboard-write';
     windowBody.replaceChildren(contact);
   }
@@ -174,7 +175,7 @@ function setComputerExpanded(on,focus=true){
   document.body.classList.toggle('computer-zoom',on);
   $('#screen-zoom').disabled=on;
   expand.setAttribute('aria-pressed',String(on));
-  expand.textContent=on?'Reducir ordenador':'Ampliar ordenador';
+  expand.textContent=t(on?'Reducir ordenador':'Ampliar ordenador');
   screenPreview.setAttribute('aria-expanded',String(on));
   computerBackdrop.hidden=!(on&&smallScreen.matches);
   document.body.classList.toggle('computer-open',on&&smallScreen.matches);
@@ -213,10 +214,10 @@ $('#lamp').addEventListener('click',()=>{
   const isOn=roomArt.classList.toggle('lamp-on');
   const lamp=$('#lamp');
   lamp.setAttribute('aria-pressed',String(isOn));
-  lamp.setAttribute('aria-label',isOn?'Apagar la lámpara':'Encender la lámpara');
-  lamp.querySelector('span').textContent=isOn?'Apagar lámpara':'Encender lámpara';
+  lamp.setAttribute('aria-label',t(isOn?'Apagar la lámpara':'Encender la lámpara'));
+  lamp.querySelector('span').textContent=t(isOn?'Apagar lámpara':'Encender lámpara');
   $('#mobile-lamp').setAttribute('aria-pressed',String(isOn));
-  $('#mobile-lamp').textContent=isOn?'Apagar lámpara':'Encender lámpara';
+  $('#mobile-lamp').textContent=t(isOn?'Apagar lámpara':'Encender lámpara');
 });
 $('#pond').addEventListener('click', event => {
   touchPond(event.detail ? {x:event.clientX,y:event.clientY} : null);
@@ -251,20 +252,20 @@ $$('[data-petal]').forEach(button=>button.addEventListener('click',()=>{
   const next=$$('[data-petal]').find(b=>!b.disabled);
   if(next && button.matches(':focus-visible')) next.focus({preventScroll:true});
   if(petals.size===3){
-    $('#game-message').textContent='¡Has reunido los tres! El jardín ya está listo para recibirte.';
+    $('#game-message').textContent=t('¡Has reunido los tres! El jardín ya está listo para recibirte.');
     $('#restart').hidden=false;$('#restart').focus({preventScroll:true});
   }else{
-    $('#game-message').textContent=petals.size===1?'¡Uno encontrado! Quedan dos.':'¡Solo queda uno!';
+    $('#game-message').textContent=t(petals.size===1?'¡Uno encontrado! Quedan dos.':'¡Solo queda uno!');
   }
 }));
 $('#restart').addEventListener('click',()=>{
   petals.clear();$$('[data-petal]').forEach(b=>{b.classList.remove('collected');b.disabled=false;});
-  $('#petal-count').textContent='0/3';$('#game-message').textContent='Encuentra tres pétalos de cerezo escondidos por el jardín.';
+  $('#petal-count').textContent='0/3';$('#game-message').textContent=t('Encuentra tres pétalos de cerezo escondidos por el jardín.');
   $('#restart').hidden=true;choosePetalPositions();$$('[data-petal]')[0]?.focus({preventScroll:true});
 });
 // Las zonas clicables siempre se calculan sobre la imagen real, incluso en móvil.
 function layoutSpots(){
- roomViewport.setAttribute('aria-label','Estudio interactivo: toca los objetos para descubrirlos');
+ roomViewport.setAttribute('aria-label',t('Estudio interactivo: toca los objetos para descubrirlos'));
  const configs=[['.door-spot', 'garden', 'garden-art', 'garden'],['.pond-spot','garden','garden-art','garden'],['.petal-one','garden','garden-art','garden'],['.petal-two','garden','garden-art','garden'],['.petal-three','garden','garden-art','garden'],['#pond-life','garden','garden-art','garden'],['.lamp-spot','room','room-art','room'],['.lamp-glow','room','room-art','room'],['.study-salon-door','room','room-art','room'],['.eevee-spot','room','room-art','room'],['.screen-preview','room','room-art','room']];
  for(const [selector,_,frameId] of configs){
    const spot=$(selector), frame=document.getElementById(frameId);if(!frame||frame.offsetWidth===0||frame.classList.contains('scene-transitioning')||garden.classList.contains('door-transitioning')||room.classList.contains('entry-transition'))continue;

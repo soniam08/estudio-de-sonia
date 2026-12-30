@@ -1,3 +1,4 @@
+import { t } from '../language.js?v=1';
 if(new URLSearchParams(location.search).get('embed')==='1'){
  document.documentElement.classList.add('embedded-contact');
  for(const link of document.querySelectorAll('a[href^="../"]'))link.target='_top';
@@ -11,8 +12,8 @@ const feedback=document.querySelector('#copy-status');
 button.addEventListener('click',async()=>{
   try{
     await navigator.clipboard.writeText(email.textContent.trim());
-    feedback.textContent='Correo copiado al portapapeles.';
+    feedback.textContent=t('Correo copiado al portapapeles.');
   }catch{
-    feedback.textContent='No se pudo copiar. Puedes seleccionar el correo o abrir tu aplicación de email.';
+    feedback.textContent=t('No se pudo copiar. Puedes seleccionar el correo o abrir tu aplicación de email.');
   }
 });

@@ -10,6 +10,12 @@ python3 -m http.server 8000
 
 Abre el sitio en el puerto indicado. No hay servidor de aplicación ni configuración de secretos requerida. GitHub Pages puede servir la raíz de la rama; las aplicaciones usan rutas relativas al sitio.
 
+## Idioma del portfolio
+
+La navegación, las fichas, el estudio, el salón, Sobre mí, el contacto y el caso de estudio están disponibles en español e inglés. La primera visita usa las preferencias del navegador; el selector ES/EN guarda la elección localmente y conserva la ruta actual. Los enlaces con `?lang=en` o `?lang=es` permiten compartir una versión concreta. Las demos independientes conservan su idioma original (español).
+
+Pruebas: `node --test tests/language.test.mjs`.
+
 ## Proyectos personales destacados
 
 Gym Notes (diario de gimnasio) y RandomPlan (selector de planes al azar) son dos demos interactivas integradas.

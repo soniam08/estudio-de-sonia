@@ -1,0 +1,18 @@
+/* A compact two-option control, matching the existing square-corner buttons. */
+.language-picker{display:inline-flex;align-items:center;gap:0;flex:0 0 auto;overflow:hidden;border:1px solid #cdb3bc;border-radius:4px;background:#fff9f6;white-space:nowrap}
+.language-picker button{display:inline-grid;place-items:center;min-inline-size:36px;min-block-size:34px;border:0;border-radius:0;background:transparent;color:#634253;font:600 .76rem/1 system-ui,sans-serif;cursor:pointer;padding:0 .45rem}
+.language-picker button+button{border-inline-start:1px solid #cdb3bc}
+.language-picker button[aria-pressed="true"]{background:#713e57;color:#fff}
+.language-picker button:hover:not([aria-pressed="true"]){background:#f1e2e8}
+.language-picker button:focus-visible{outline:2px solid #713e57;outline-offset:-3px}
+.language-picker button[aria-pressed="true"]:focus-visible{outline-color:#fff}
+.room-art:not(.expanded) .screen-menu .language-picker{display:none}
+.screen-menu .language-picker{margin-inline-start:auto}
+.screen-menu .language-picker button{min-block-size:32px}
+.language-demo-note{font-size:.86rem;color:inherit;margin-top:.35rem}
+@media (max-width:680px){
+  body > header{flex-wrap:wrap}
+  body > header .language-picker{margin-inline-start:auto}
+  body > header nav{order:3;flex:1 0 100%;gap:.6rem;flex-wrap:wrap}
+  body > header .language-picker button,.screen-menu .language-picker button{min-block-size:44px;min-inline-size:44px}
+}

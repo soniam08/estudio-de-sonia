@@ -1,3 +1,4 @@
+import { t, language, withLanguage, projectLabel } from '../language.js?v=1';
 import { projects } from '../projects.js?v=public34';
 const params=new URLSearchParams(location.search);
 const embedded=params.get('embed')==='1';
@@ -36,27 +37,27 @@ const professional=projects.filter(p=>p.category==='desarrollo'&&p.title!=='Pok�
 const personal=projects.filter(p=>p.category==='personal'||p.title==='Pokédex');
 const displayed=embedded?(personalMonitor?personal:professional):projects;
 if(embedded){
- document.querySelector('.intro h1').textContent=personalMonitor?'Mis proyectos personales':'Mis proyectos profesionales';
- document.querySelector('.intro div p:last-child').textContent=personalMonitor?'Aplicaciones personales, herramientas útiles y experiencias creativas. Cada proyecto tiene su propia identidad.':'Aplicaciones de gestión y proyectos técnicos con distintas tecnologías. Explora las demos con datos de prueba.';
- document.getElementById('featured-title').textContent=personalMonitor?'Mis aplicaciones y experiencias':'Interfaces de gestión';
- document.querySelector('.featured-heading p').textContent=personalMonitor?'Ideas hechas realidad con desarrollo frontend.':'React, Ant Design, Umi, Bootstrap y TypeScript.';
+ document.querySelector('.intro h1').textContent=t(personalMonitor?'Mis proyectos personales':'Mis proyectos profesionales');
+ document.querySelector('.intro div p:last-child').textContent=t(personalMonitor?'Aplicaciones personales, herramientas útiles y experiencias creativas. Cada proyecto tiene su propia identidad.':'Aplicaciones de gestión y proyectos técnicos con distintas tecnologías. Explora las demos con datos de prueba.');
+ document.getElementById('featured-title').textContent=t(personalMonitor?'Mis aplicaciones y experiencias':'Interfaces de gestión');
+ document.querySelector('.featured-heading p').textContent=t(personalMonitor?'Ideas hechas realidad con desarrollo frontend.':'React, Ant Design, Umi, Bootstrap y TypeScript.');
  document.getElementById('development').closest('section').hidden=true;
  document.getElementById('personal').closest('section').hidden=true;
- const more=document.createElement('nav');more.className='monitor-links';more.setAttribute('aria-label','Explorar los demás proyectos');
+ const more=document.createElement('nav');more.className='monitor-links';more.setAttribute('aria-label',t('Explorar los demás proyectos'));
  for(const [text,href] of [[personalMonitor?'Ver proyectos profesionales':'Ver proyectos personales',personalMonitor?'../#projects':'../#personal'],['Explorar el salón','../sala/'],['Ver todos los proyectos','../proyectos/']]){
-  const a=document.createElement('a');a.textContent=text;a.href=href;a.target='_top';more.append(a);
+  const a=document.createElement('a');a.textContent=t(text);a.href=withLanguage(href);a.target='_top';more.append(a);
  }
  document.querySelector('.intro').after(more);
 }
-const node=(tag,text,className)=>Object.assign(document.createElement(tag),{textContent:text??'',className:className??''});
+const node=(tag,text,className)=>Object.assign(document.createElement(tag),{textContent:t(text??''),className:className??''});
 function external(text,href,label,className='action secondary'){
- const link=node('a',text,className);link.href=href;link.target='_blank';link.rel='noopener noreferrer';if(label)link.setAttribute('aria-label',label);return link;
+ const link=node('a',text,className);link.href=href;link.target='_blank';link.rel='noopener noreferrer';if(label)link.setAttribute('aria-label',t(label));return link;
 }
 function demoHref(route){
  const url=new URL('../'+route,location.href);
  if(embedded)url.searchParams.set('from',personalMonitor?'ordenador-personal':'ordenador');
  else if(route==='pocketshelf/'||route==='libros/'||route.startsWith('demo/'))url.searchParams.set('from','proyectos');
- return url.href;
+ return withLanguage(url.href);
 }
 function demoLink(link,route){link.href=demoHref(route);if(embedded)link.target='_top'}
 function render(project){
@@ -66,28 +67,28 @@ function render(project){
  const title=node('h3',project.title);
  const summary=node('div','','summary');
  const tech=node('ul','','technologies');
- tech.setAttribute('aria-label','Tecnologías');
+ tech.setAttribute('aria-label',t('Tecnologías'));
  project.tech.forEach(t=>tech.append(node('li',t)));
  summary.append(title,node('p',project.description),tech);
  const actions=node('div','','actions');
- if(project.demo){const link=node('a','Probar demo','action');demoLink(link,project.demo);link.setAttribute('aria-label','Probar demo de '+project.title);actions.append(link)}
- if(project.url){actions.append(external(project.codeOnly?'Ver en GitHub':'Ver código',project.url,'Ver código de '+project.title+' en GitHub'))}
- else if(project.source){const link=node('a','Ver código','action secondary');link.href='./codigo/?app='+project.source+(embedded?'&from=ordenador-personal':'&from=proyectos');if(embedded)link.target='_top';link.setAttribute('aria-label','Ver código real de '+project.title);actions.append(link)}
+ if(project.demo){const link=node('a','Probar demo','action');demoLink(link,project.demo);link.setAttribute('aria-label',t('Probar demo de {name}',{name:projectLabel(project)}));actions.append(link)}
+ if(project.url){actions.append(external(project.codeOnly?'Ver en GitHub':'Ver código',project.url,t('Ver código de {name} en GitHub',{name:projectLabel(project)})))}
+ else if(project.source){const link=node('a','Ver código','action secondary');link.href='./codigo/?app='+project.source+(embedded?'&from=ordenador-personal':'&from=proyectos');if(embedded)link.target='_top';link.setAttribute('aria-label',t('Ver código real de {name}',{name:projectLabel(project)}));actions.append(link)}
 
  if(project.preview){
-   const image=node('img','','project-image');image.alt=project.previewAlt;image.width=1000;image.height=600;image.decoding='async';
+   const image=node('img','','project-image');image.alt=t(project.previewAlt);image.width=1000;image.height=600;image.decoding='async';
    if(!project.previewPage)preparePreview(image,'./previews/'+project.preview);
    if(project.demo){
      const previewLink=node('a','','project-preview-link');
      demoLink(previewLink,project.demo);
-     previewLink.setAttribute('aria-label','Abrir demo de '+project.title+' desde la imagen');
+     previewLink.setAttribute('aria-label',t('Abrir demo de {name} desde la imagen',{name:projectLabel(project)}));
      if(!project.previewPage)previewLink.append(image);
      // A scaled, non-interactive preview of the actual local demo. Same ratio as the screenshot cards.
      if(project.previewPage){
        previewLink.classList.add('live-preview-link');
-       const placeholder=node('span','Vista previa de '+project.title,'live-preview-placeholder');placeholder.setAttribute('aria-hidden','true');previewLink.append(placeholder);
+       const placeholder=node('span',t('Vista previa de {name}',{name:projectLabel(project)}),'live-preview-placeholder');placeholder.setAttribute('aria-hidden','true');previewLink.append(placeholder);
        const viewport=node('span','','live-preview-viewport');viewport.setAttribute('aria-hidden','true');
-       const frame=node('iframe','','live-preview-frame');frame.title='Vista previa de '+project.title;frame.tabIndex=-1;frame.inert=true;frame.loading='lazy';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.setAttribute('aria-hidden','true');frame.setAttribute('scrolling','no');
+       const frame=node('iframe','','live-preview-frame');frame.title=t('Vista previa de {name}',{name:projectLabel(project)});frame.tabIndex=-1;frame.inert=true;frame.loading='lazy';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.setAttribute('aria-hidden','true');frame.setAttribute('scrolling','no');
        const resize=()=>viewport.style.setProperty('--preview-scale',String(viewport.clientWidth/1440));
        if('ResizeObserver' in window)new ResizeObserver(resize).observe(viewport);
        frame.addEventListener('load',()=>{try{
@@ -105,13 +106,13 @@ function render(project){
      article.append(previewLink);
    }else{
      image.onerror=()=>{image.hidden=true};
-     if(project.url){const previewLink=external('',project.url,'Ver código de '+project.title+' en GitHub','project-preview-link');previewLink.append(image);article.append(previewLink)}else article.append(image);
+     if(project.url){const previewLink=external('',project.url,t('Ver código de {name} en GitHub',{name:projectLabel(project)}),'project-preview-link');previewLink.append(image);article.append(previewLink)}else article.append(image);
    }
  }
  const content=node('div','','project-content');content.append(summary,actions);
  if(project.original||project.interactive||project.caseStudy){
    const extras=node('div','','project-extra');
-   if(project.caseStudy){const caseLink=node('a','Leer caso de estudio','extra-link case-link');demoLink(caseLink,project.caseStudy);caseLink.setAttribute('aria-label','Leer caso de estudio de '+project.title);extras.append(caseLink)}
+   if(project.caseStudy){const caseLink=node('a','Leer caso de estudio','extra-link case-link');demoLink(caseLink,project.caseStudy);caseLink.setAttribute('aria-label',t('Leer caso de estudio de {name}',{name:projectLabel(project)}));extras.append(caseLink)}
    if(project.original)extras.append(external('Proyecto académico original',project.original,'Ver repositorio académico original','extra-link'));
    if(project.interactive){const a=node('a','Pokédex roja interactiva','extra-link');demoLink(a,project.interactive);extras.append(a)}
    content.append(extras);
@@ -123,8 +124,9 @@ for(const project of displayed){document.getElementById(embedded||project.featur
 
 if(embedded)requestAnimationFrame(()=>requestAnimationFrame(()=>pendingPreviews.forEach(({image,src})=>{image.src=src})));
 
+if(language==='en'){const note=node('p','Las demos interactivas están en español.','language-demo-note');document.querySelector('.featured-heading').append(note);}
 const quick=document.getElementById('quick-links');
-for(const project of displayed.filter(p=>(embedded||p.featured)&&p.demo)){const a=node('a',project.title,'quick-link');demoLink(a,project.demo);a.setAttribute('aria-label','Abrir '+project.title+' directamente');quick.append(a)}
+for(const project of displayed.filter(p=>(embedded||p.featured)&&p.demo)){const a=node('a',project.title,'quick-link');demoLink(a,project.demo);a.setAttribute('aria-label',t('Abrir {name} directamente',{name:projectLabel(project)}));quick.append(a)}
 
 // Progressive enhancement: cards always remain present, and scroll stays native.
 if(!embedded && window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches){

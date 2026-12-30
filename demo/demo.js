@@ -1,3 +1,4 @@
+import { t, projectLabel } from '../language.js?v=1';
 import { projects } from '../projects.js?v=public34';
 const params=new URLSearchParams(location.search);
 const slug=params.get('app');
@@ -17,13 +18,13 @@ else if(project){
  const frame=document.getElementById('app');
  const back=document.getElementById('back');
  const origin=params.get('from');
- if(origin==='sala'){back.href='../sala/';back.textContent='‹ Sala';}
- else if(origin==='estudio'){back.href='../#estudio';back.textContent='‹ Estudio';}
- else if(origin==='ordenador-personal'){back.href='../#personal';back.textContent='‹ Proyectos personales';}
- else if(origin==='ordenador'){back.href='../#projects';back.textContent='‹ Ordenador';}
- frame.title='Demo de '+project.title;
+ if(origin==='sala'){back.href='../sala/';back.textContent=t('‹ Sala');}
+ else if(origin==='estudio'){back.href='../#estudio';back.textContent=t('‹ Estudio');}
+ else if(origin==='ordenador-personal'){back.href='../#personal';back.textContent=t('‹ Proyectos personales');}
+ else if(origin==='ordenador'){back.href='../#projects';back.textContent=t('‹ Ordenador');}
+ frame.title=t('Demo de {name}',{name:projectLabel(project)});
  frame.src='../demos/'+slug+'/';
  frame.hidden=false;
- document.getElementById('demo-title').textContent=project.title;
- document.title=project.title+' · El estudio de Sonia';
+ document.getElementById('demo-title').textContent=projectLabel(project);
+ document.title=projectLabel(project)+' · '+t('El estudio de Sonia');
 }else{document.getElementById('missing').hidden=false}
