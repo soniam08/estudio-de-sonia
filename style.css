@@ -421,8 +421,8 @@ html[data-boot-view="room"] #garden{display:none!important}
 /* Faithful miniature of the selected desktop, not a second catalog. */
 #room-art:not(.expanded) #screen-preview{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:8.5% minmax(0,1fr) 7%;justify-items:stretch;align-items:stretch;background:#F7DBF0;border-radius:1px;color:#393047;container-type:inline-size}
 #screen-preview .preview-toolbar,#screen-preview .preview-footer{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 2%;background:#F7DBF0;border:0;color:#393047;font:600 2.45cqw/1 system-ui,sans-serif;white-space:nowrap;box-sizing:border-box}
-#screen-preview .preview-toolbar small,#screen-preview .preview-footer span{font-size:.77em;font-weight:450}
-#screen-preview .preview-desktop{position:relative;display:block;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;background:var(--desktop-wallpaper,url('./wallpapers/japon.webp')) center/cover no-repeat!important;color:#393047}
+#screen-preview .preview-toolbar small,#screen-preview .preview-footer span{font-size:.77em;font-weight:450;opacity:1;padding:0;border-radius:0;background:transparent}
+#screen-preview .preview-desktop{position:relative;display:block;opacity:1;padding:0;border-radius:0;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;background:var(--desktop-wallpaper,url('./wallpapers/japon.webp')) center/cover no-repeat!important;color:#393047}
 #screen-preview .preview-folders{position:absolute;left:2.5%;top:4.5%;width:15%;height:71%;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:1%;align-items:center;opacity:1;background:transparent;padding:0}
 #screen-preview .preview-folders>span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.45cqw;background:transparent;opacity:1;font:500 1.53cqw/1.05 system-ui,sans-serif;padding:0}
 #screen-preview .preview-folders svg{width:5.1cqw;height:3.85cqw;filter:drop-shadow(0 .3cqw .15cqw #51415e44)}
