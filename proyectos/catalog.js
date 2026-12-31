@@ -1,5 +1,5 @@
 import { t, language, withLanguage, projectLabel } from '../language.js?v=1';
-import { projects } from '../projects.js?v=public34';
+import { projects } from '../projects.js?v=gymcover1';
 const params=new URLSearchParams(location.search);
 const embedded=params.get('embed')==='1';
 const personalMonitor=embedded&&params.get('view')==='personal';
