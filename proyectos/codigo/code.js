@@ -1,4 +1,5 @@
-import { t } from '../../language.js?v=1';
+import { backRoute } from '../../navigation.mjs';
+import { t, language } from '../../language.js?v=2';
 'use strict';
 const q=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -6,7 +7,7 @@ const projects={
  pocketshelf:{name:'PocketShelf',files:[['HTML','../../pocketshelf/index.html'],['CSS','../../pocketshelf/editorial.css'],['JavaScript','../../pocketshelf/app.js']]},
  'book-showcase':{name:'Book Showcase',files:[['HTML catálogo','../../libros/index.html'],['CSS catálogo','../../libros/catalogo.css'],['JS catálogo','../../libros/catalogo.js'],['HTML visor','../../libros/visor.html'],['CSS visor','../../libros/visor.css'],['JS visor','../../libros/visor.js']]}
 };
-const project=projects[params.get('app')];const back=q('back');if(params.get('from')==='proyectos'){back.href='../';back.textContent=t('‹ Proyectos')}
+const project=projects[params.get('app')];const back=q('back');{const [href,label]=backRoute(params.get('from')||'ordenador-personal','../../',location.href,language);back.href=href;back.textContent=t(label)}
 let source='',request=0;
 async function show(i){
  const [label,path]=project.files[i],id=++request;

@@ -1,4 +1,4 @@
-import { t, language, projectLabel } from '../language.js?v=1';
+import { t, language, projectLabel, withLanguage } from '../language.js?v=2';
 import { projects } from '../projects.js?v=public34';
 const $=id=>document.getElementById(id);
 const scene=$('scene'),detail=$('detail');
@@ -7,13 +7,13 @@ const spots=[
 ];
 const place=(tag,text,className)=>Object.assign(document.createElement(tag),{textContent:t(text??''),className:className??''});
 function openProject(project,source){
- if(project.title==='Book Showcase'){location.assign('../libros/?from=sala');return}
+ if(project.title==='Book Showcase'){location.assign(withLanguage('../libros/?from=sala'));return}
  detail.dataset.origin=source.id||'';
  $('detail-title').textContent=projectLabel(project);
  $('description').textContent=t(project.description);
  $('technologies').replaceChildren(...project.tech.map(t=>place('li',t)));
  const links=[];
- if(project.demo){const a=place('a','Probar demo');a.href='../'+project.demo+(project.demo.includes('?')?'&':'?')+'from=sala';links.push(a)}
+ if(project.demo){const a=place('a','Probar demo');a.href=withLanguage('../'+project.demo+(project.demo.includes('?')?'&':'?')+'from=sala');links.push(a)}
  if(project.url){const a=place('a','Ver código en GitHub');a.href=project.url;a.target='_blank';a.rel='noopener noreferrer';links.push(a)}
  $('actions').replaceChildren(...links);
  detail.showModal();

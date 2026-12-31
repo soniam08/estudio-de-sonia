@@ -16,7 +16,12 @@ q('#season').textContent=journal?(spanish?'Colección de diarios · Español':'C
 if(journal){q('#reader-title').textContent='Páginas de muestra';q('#help').textContent='Pasa las páginas con los botones, el teclado o arrastra una esquina. Una pequeña selección del diario.';}
 q('#title').textContent=config.title;q('#subtitle').textContent=config.subtitle;document.title=config.title+' · Book Showcase';
 q('#pending').hidden=true;q('#buy').hidden=false;q('#buy').href=journal?(spanish?'https://www.amazon.es/dp/B0HY432J51':'https://www.amazon.com/dp/B0HXQYK883'):(spring?'https://www.amazon.es/dp/B0HXZQPBGG':'https://www.amazon.es/dp/B0HTP6CXCB');if(journal&&!spanish)q('#buy').textContent='Ver en Amazon';
-const origin=params.get('from');if(origin==='pocketshelf'){q('#back').href='../pocketshelf/#published';q('#back').textContent='Volver al muestrario'}else if(['ordenador','ordenador-personal','sala','estudio'].includes(origin)){const url=new URL('./',location.href);url.searchParams.set('from',origin);q('#back').href=url.href}
+const origin=params.get('from'),parentOrigin=params.get('parentFrom'),validOrigins=['ordenador','ordenador-personal','sala','estudio','proyectos','ordenador-jardin','ordenador-personal-jardin'];
+const backUrl=new URL(origin==='pocketshelf'?'../pocketshelf/#published':'./',location.href);
+if(origin==='pocketshelf'){if(validOrigins.includes(parentOrigin))backUrl.searchParams.set('from',parentOrigin);q('#back').textContent='Volver al muestrario'}
+else if(validOrigins.includes(origin))backUrl.searchParams.set('from',origin);
+if(['es','en'].includes(params.get('lang')))backUrl.searchParams.set('lang',params.get('lang'));
+q('#back').href=backUrl.href;
 const previewMode=params.get('preview')==='1';if(previewMode)document.documentElement.classList.add('thumbnail-preview');
 const book=q('#book'),pages=[],sampleCount=config.pages.length,endpaperIndex=sampleCount+1,backIndex=sampleCount+2;
 const backCover=journal?'./'+edition+'/contraportada.png':spring?'./primavera/contraportada.png':'./otono/contraportada.png';

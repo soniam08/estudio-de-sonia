@@ -1,4 +1,4 @@
-import { t, withLanguage } from './language.js?v=1';
+import { t, withLanguage } from './language.js?v=2';
 import { touchPond } from './pond-life.js';
 import { projects } from './projects.js?v=public34';
 import { createMonitorMotion } from './monitor-motion.js?v=3';
@@ -28,6 +28,9 @@ let activeFolder = null;
 let opened = null;
 let monitorTrigger = null;
 let gardenReturnScroll=0;
+try{gardenReturnScroll=Number(sessionStorage.getItem('sonia-garden-return-scroll'))||0}catch{}
+const aboutOrigin=()=>{const origin=new URLSearchParams(location.search).get('aboutFrom');return ['sala','contacto'].includes(origin)&&location.hash==='#about'?origin:null};
+const clearAboutOrigin=()=>{const url=new URL(location.href);if(url.searchParams.has('aboutFrom')){url.searchParams.delete('aboutFrom');history.replaceState(null,'',url.href)}};
 const isGardenOrigin=()=>location.hash.slice(1).endsWith("-jardin");
 const monitorMotion=createMonitorMotion({room,roomArt,screenPreview});
 const petals = new Set();
@@ -52,8 +55,9 @@ function go(view, focus = true) {
   }
 }
 function setRoute(route) {
+  if(route!=='about')clearAboutOrigin();
   if(['projects','personal','about','contact'].includes(route)&&(!garden.hidden||isGardenOrigin())){
-    if(!garden.hidden)gardenReturnScroll=window.scrollY;
+    if(!garden.hidden){gardenReturnScroll=window.scrollY;try{sessionStorage.setItem('sonia-garden-return-scroll',String(gardenReturnScroll))}catch{}}
     route+='-jardin';
   }
   if(route==='ordenador' && !room.hidden && !roomArt.classList.contains('expanded')){const active=document.activeElement;monitorTrigger=active?.matches('#screen-preview,#expand,#mobile-computer,#screen-zoom')?active:screenPreview;}
@@ -89,7 +93,7 @@ function externalLink(title,url){
 function showProjects(name='projects') {
   const catalog=el('iframe','monitor-catalog');
   catalog.title=t(name==='personal'?'Mis proyectos personales':'Mis proyectos profesionales');
-  catalog.src=withLanguage('./proyectos/?embed=1'+(name==='personal'?'&view=personal':''));
+  catalog.src=withLanguage('./proyectos/?embed=1'+(name==='personal'?'&view=personal':'')+(isGardenOrigin()?'&source=jardin':''));
   windowBody.replaceChildren(catalog);
 }
 function openWindow(name, focus=true) {
@@ -103,7 +107,7 @@ function openWindow(name, focus=true) {
   windowBody.classList.toggle('catalog-body',['projects','personal','contact'].includes(name));
   windowBody.classList.toggle('about-body',name==='about');
   windowTitle.textContent=t({projects:'Mis proyectos profesionales',personal:'Mis proyectos personales',about:'Sobre mí',contact:'Contacto'}[name]);
-  const close=$('#close-window');const closeToGarden=isGardenOrigin();close.textContent=t(closeToGarden?'‹ Jardín':fullWindow?'‹ Escritorio':'×');close.setAttribute('aria-label',t(closeToGarden?'Volver al jardín':fullWindow?'Volver al escritorio':'Cerrar ventana'));
+  const close=$('#close-window');const closeToGarden=isGardenOrigin();const aboutSource=name==='about'?aboutOrigin():null;const closeLabel=aboutSource==='sala'?'Volver al salón':aboutSource==='contacto'?'Volver al contacto':closeToGarden?'Volver al jardín':fullWindow?'Volver al escritorio':'Cerrar ventana';close.textContent=aboutSource?t(aboutSource==='sala'?'‹ Sala':'‹ Contacto'):t(closeToGarden?'‹ Jardín':fullWindow?'‹ Escritorio':'×');close.setAttribute('aria-label',t(closeLabel));
   if(name==='projects'||name==='personal') showProjects(name);
   if(name==='about'){
     const wrapper=el('div','about-editorial');
@@ -159,6 +163,7 @@ function returnToGarden(){
 }
 function closeActiveWindow(){
   if(windowPanel.hidden)return;
+  const origin=aboutOrigin();if(origin){location.assign(withLanguage('./'+origin+'/'));return;}
   if(isGardenOrigin()){returnToGarden();return;}
   history.replaceState(null,'','#ordenador');closeWindow();
 }
@@ -190,6 +195,7 @@ function setComputerExpanded(on,focus=true){
   }
 }
 function closeComputer(){
+  const origin=aboutOrigin();if(origin){location.assign(withLanguage('./'+origin+'/'));return;}
   if(isGardenOrigin()){returnToGarden();return;}
   if(['ordenador','projects','personal','about','contact'].includes(location.hash.slice(1)))history.replaceState(null,'','#estudio');
   monitorMotion.run(false,()=>{setComputerExpanded(false);layoutSpots();});

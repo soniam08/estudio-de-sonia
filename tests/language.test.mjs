@@ -5,7 +5,7 @@ const root = new URL('../', import.meta.url);
 const dataUrl = text => 'data:text/javascript;base64,' + Buffer.from(text).toString('base64');
 const messages = readFileSync(new URL('language-messages.js', root), 'utf8');
 const lang = readFileSync(new URL('language.js', root), 'utf8')
-  .replace('./language-messages.js?v=1', dataUrl(messages));
+  .replace('./language-messages.js?v=2', dataUrl(messages));
 const { chooseLanguage, t } = await import(dataUrl(lang));
 const { projects } = await import(dataUrl(readFileSync(new URL('projects.js', root), 'utf8')));
 test('manual link preference wins', () => {

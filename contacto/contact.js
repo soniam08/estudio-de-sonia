@@ -1,4 +1,4 @@
-import { t } from '../language.js?v=1';
+import { t } from '../language.js?v=2';
 if(new URLSearchParams(location.search).get('embed')==='1'){
  document.documentElement.classList.add('embedded-contact');
  for(const link of document.querySelectorAll('a[href^="../"]'))link.target='_top';

@@ -1,4 +1,4 @@
-import { language } from './language.js?v=1';
+import { language } from './language.js?v=2';
 import { CONSENT_KEY, readConsent, isPortfolioPage, hasPrivacySignal, shouldLoadAnalytics } from './analytics-policy.js?v=1';
 
 // This is the public site beacon identifier provided by the owner, not an API or account credential.

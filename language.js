@@ -1,4 +1,4 @@
-import { english } from './language-messages.js?v=1';
+import { english } from './language-messages.js?v=2';
 
 export const LANGUAGE_KEY = 'sonia-portfolio-language-v1';
 const supported = value => ['es', 'en'].includes(value);
@@ -38,6 +38,10 @@ export function withLanguage(href) {
   const url = new URL(href, location.href);
   if (url.origin === location.origin && /^(https?:)$/.test(url.protocol)) url.searchParams.set('lang', language);
   return url.href;
+}
+
+function retainLanguageLinks(){
+  for(const a of document.querySelectorAll('a[href]')){const href=a.getAttribute('href');if(!href||href.startsWith('#'))continue;const url=new URL(href,location.href);if(url.origin===location.origin&&(!/\.[^/]+$/.test(url.pathname)||url.pathname.endsWith('.html')))a.href=withLanguage(href)}
 }
 
 function translateStatic() {
@@ -104,5 +108,6 @@ function installPicker() {
 
 if (browserAvailable) {
   translateStatic();
+  retainLanguageLinks();
   installPicker();
 }

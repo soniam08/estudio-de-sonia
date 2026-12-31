@@ -1,4 +1,5 @@
-import { t, projectLabel } from '../language.js?v=1';
+import { backRoute, localRoute, validOrigin } from '../navigation.mjs';
+import { t, projectLabel, language } from '../language.js?v=2';
 import { projects } from '../projects.js?v=public34';
 const params=new URLSearchParams(location.search);
 const slug=params.get('app');
@@ -10,18 +11,20 @@ const nativePersonal = new Set(["potential-gift","soft-reps","park-and-pin","huc
 if(project&&nativePersonal.has(slug)){
  const origin=params.get("from");
  const target=new URL("../demos/"+slug+"/",location.href);
- if(["sala","estudio","ordenador","ordenador-personal","proyectos"].includes(origin))target.searchParams.set("from",origin);
- location.replace(target.href);
+ if(validOrigin(origin))target.searchParams.set("from",origin);
+ location.replace(localRoute(target.href,location.href,language));
 }
 
 else if(project){
  const frame=document.getElementById('app');
  const back=document.getElementById('back');
  const origin=params.get('from');
- if(origin==='sala'){back.href='../sala/';back.textContent=t('‹ Sala');}
- else if(origin==='estudio'){back.href='../#estudio';back.textContent=t('‹ Estudio');}
- else if(origin==='ordenador-personal'){back.href='../#personal';back.textContent=t('‹ Proyectos personales');}
- else if(origin==='ordenador'){back.href='../#projects';back.textContent=t('‹ Ordenador');}
+ if(slug==='smart-economato'&&params.get('via')==='case'){
+   back.href=localRoute('../proyectos/smart-economato/',location.href,language,{from:validOrigin(origin)||'proyectos'});
+   back.textContent=t('Volver al caso de estudio');
+ }else{
+   const [href,label]=backRoute(origin,'../',location.href,language);back.href=href;back.textContent=t(label);
+ }
  frame.title=t('Demo de {name}',{name:projectLabel(project)});
  frame.src='../demos/'+slug+'/';
  frame.hidden=false;

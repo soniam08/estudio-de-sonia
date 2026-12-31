@@ -19,8 +19,14 @@ if(typeof module!=="undefined") module.exports={normalize,matches,tidy,examples,
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id);
 const backRoutes={sala:["../sala/","‹ Salón"],estudio:["../#estudio","‹ Estudio"],proyectos:["../proyectos/","‹ Proyectos"],ordenador:["../#projects","‹ Ordenador"],"ordenador-personal":["../#personal","‹ Proyectos personales"]};
-const returnRoute=backRoutes[new URLSearchParams(location.search).get("from")];
-if(returnRoute){$("back-home").href=returnRoute[0];$("back-home").textContent=returnRoute[1];}
+const navigationParams=new URLSearchParams(location.search);
+const navOrigin=navigationParams.get("from"),navLanguage=navigationParams.get("lang");
+backRoutes["ordenador-jardin"]=["../#projects-jardin","‹ Proyectos"];
+backRoutes["ordenador-personal-jardin"]=["../#personal-jardin","‹ Proyectos personales"];
+const returnRoute=Object.hasOwn(backRoutes,navOrigin)?backRoutes[navOrigin]:null;
+const routeLanguage=url=>{if(["es","en"].includes(navLanguage))url.searchParams.set("lang",navLanguage);return url.href;};
+document.querySelectorAll('a[href*="libros/visor.html"]').forEach(a=>{const url=new URL(a.href);if(returnRoute)url.searchParams.set("parentFrom",navOrigin);a.href=routeLanguage(url);});
+if(returnRoute){$("back-home").href=routeLanguage(new URL(returnRoute[0],location.href));$("back-home").textContent=returnRoute[1];}
 const fixture=new URLSearchParams(location.search).has("ejemplo-amplio");
 const previewMode=new URLSearchParams(location.search).get("preview")==="1";
 let allMode=fixture;

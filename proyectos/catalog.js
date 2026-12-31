@@ -1,4 +1,5 @@
-import { t, language, withLanguage, projectLabel } from '../language.js?v=1';
+import { t, language, withLanguage, projectLabel } from '../language.js?v=2';
+import { embeddedOrigin } from '../navigation.mjs';
 import { projects } from '../projects.js?v=gymcover1';
 const params=new URLSearchParams(location.search);
 const embedded=params.get('embed')==='1';
@@ -55,8 +56,7 @@ function external(text,href,label,className='action secondary'){
 }
 function demoHref(route){
  const url=new URL('../'+route,location.href);
- if(embedded)url.searchParams.set('from',personalMonitor?'ordenador-personal':'ordenador');
- else if(route==='pocketshelf/'||route==='libros/'||route.startsWith('demo/'))url.searchParams.set('from','proyectos');
+ url.searchParams.set('from',embedded?embeddedOrigin(params):'proyectos');
  return withLanguage(url.href);
 }
 function demoLink(link,route){link.href=demoHref(route);if(embedded)link.target='_top'}
@@ -73,7 +73,7 @@ function render(project){
  const actions=node('div','','actions');
  if(project.demo){const link=node('a','Probar demo','action');demoLink(link,project.demo);link.setAttribute('aria-label',t('Probar demo de {name}',{name:projectLabel(project)}));actions.append(link)}
  if(project.url){actions.append(external(project.codeOnly?'Ver en GitHub':'Ver código',project.url,t('Ver código de {name} en GitHub',{name:projectLabel(project)})))}
- else if(project.source){const link=node('a','Ver código','action secondary');link.href='./codigo/?app='+project.source+(embedded?'&from=ordenador-personal':'&from=proyectos');if(embedded)link.target='_top';link.setAttribute('aria-label',t('Ver código real de {name}',{name:projectLabel(project)}));actions.append(link)}
+ else if(project.source){const link=node('a','Ver código','action secondary');link.href=withLanguage('./codigo/?app='+project.source+'&from='+(embedded?embeddedOrigin(params):'proyectos'));if(embedded)link.target='_top';link.setAttribute('aria-label',t('Ver código real de {name}',{name:projectLabel(project)}));actions.append(link)}
 
  if(project.preview){
    const image=node('img','','project-image');image.alt=t(project.previewAlt);image.width=1000;image.height=600;image.decoding='async';
