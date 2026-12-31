@@ -41,11 +41,43 @@ try {
  if(Number.isSafeInteger(raw)&&raw>=0)pets=raw;
 } catch { /* The interaction still works with blocked browser storage. */ }
 const formatPets=new Intl.NumberFormat(language==='en'?'en-GB':'es-ES');
+let countTimer=0;
+function rollPetCount(previous,next){
+ clearTimeout(countTimer);
+ const current=formatPets.format(next),old=formatPets.format(previous).padStart(current.length,' ');
+ // The final value stays authoritative throughout; the rolling copy is decoration.
+ countText.replaceChildren(document.createTextNode(current));
+ countText.classList.remove('cat-count-rolling');
+ if(catMotion.matches||previous===next)return;
+ const visual=document.createElement('span');
+ visual.className='cat-count-visual';
+ visual.setAttribute('aria-hidden','true');
+ for(let i=0;i<current.length;i++){
+  const digit=document.createElement('span');
+  digit.className='cat-count-digit';
+  digit.textContent=current[i];
+  if(/\d/.test(current[i])&&/\d/.test(old[i])&&old[i]!==current[i]){
+   digit.classList.add('cat-count-digit-roll');
+   digit.dataset.before=old[i];
+   const incoming=document.createElement('span');
+   incoming.textContent=current[i];
+   digit.replaceChildren(incoming);
+  }
+  visual.append(digit);
+ }
+ countText.classList.add('cat-count-rolling');
+ countText.append(visual);
+ countTimer=setTimeout(()=>{
+  countText.classList.remove('cat-count-rolling');
+  countText.replaceChildren(document.createTextNode(current));
+ },290);
+}
 function petDiana(){
+ const previous=pets;
  if(pets<Number.MAX_SAFE_INTEGER)pets++;
  try {localStorage.setItem(catStorageKey,String(pets))} catch {}
- countText.textContent=formatPets.format(pets);
  counter.hidden=false;
+ rollPetCount(previous,pets);
  catStatus.textContent=pets===1?t('Diana ha recibido una caricia.'):t('Diana ha recibido {count} caricias.',{count:formatPets.format(pets)});
  if(catMotion.matches){hearted.replaceChildren();return}
  // One short heart per click; old hearts disappear, so rapid taps never build a queue.
@@ -61,7 +93,7 @@ function petDiana(){
  hearted.append(svg);
 }
 $('cat').addEventListener('click',petDiana);
-catMotion.addEventListener?.('change',()=>{if(catMotion.matches)hearted.replaceChildren()});
+catMotion.addEventListener?.('change',()=>{if(catMotion.matches){hearted.replaceChildren();rollPetCount(pets,pets)}});
 
 $('mobile-fire').addEventListener('click',()=>$('fireplace').click());
 $('mobile-cat').addEventListener('click',()=>$('cat').click());

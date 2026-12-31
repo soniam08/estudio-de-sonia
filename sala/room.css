@@ -117,7 +117,18 @@ dialog{background:#fffaf6;border:1px solid #dfc5cf;border-radius:14px;width:min(
 }
 #cat-murmur.cat-counter[hidden]{display:none}
 .cat-counter-heart{width:1em;height:1em;flex:none;color:#b96b80}
-.cat-counter strong{font-variant-numeric:tabular-nums;font-weight:700;color:#684457}
+/* Rolling digits from the approved lab (280 ms), with an accessible stable value. */
+.cat-counter strong{font-variant-numeric:tabular-nums;font-weight:700;color:#684457;position:relative}
+.cat-counter strong.cat-count-rolling{color:transparent}
+.cat-count-visual{position:absolute;inset:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;color:#684457;pointer-events:none}
+.cat-count-digit{display:inline-block;white-space:pre;line-height:1.15;flex:none}
+.cat-count-digit-roll{position:relative;overflow:hidden;height:1.15em;width:1ch;line-height:1.15em;text-align:center}
+.cat-count-digit-roll::before,.cat-count-digit-roll>span{display:block;position:absolute;inset:0}
+.cat-count-digit-roll::before{content:attr(data-before);animation:diana-roll-old .28s cubic-bezier(.22,.6,.35,1) both}
+.cat-count-digit-roll>span{animation:diana-roll-new .28s cubic-bezier(.22,.6,.35,1) both}
+@keyframes diana-roll-old{to{transform:translateY(-100%);opacity:0}}
+@keyframes diana-roll-new{from{transform:translateY(100%);opacity:.2}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cat-counter strong.cat-count-rolling{color:#684457}.cat-count-visual{display:none}}
 .cat-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cat-hearts{position:absolute;left:42.6%;top:71.1%;width:0;height:0;z-index:5;pointer-events:none}
 .cat-float-heart{position:absolute;left:0;top:0;width:clamp(.85rem,2.1vw,1.6rem);height:auto;color:#c27189;fill:currentColor;filter:drop-shadow(0 1px 2px #fff4e8);animation:diana-heart 720ms ease-out both}
